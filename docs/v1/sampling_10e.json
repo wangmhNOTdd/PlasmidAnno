@@ -1,0 +1,32 @@
+{
+  "configs/balanced_10e.json": {
+    "events": 98220,
+    "event_sha256": "7cd1a3c268dcb25937deacb8e0ff1d74bdd3a1aeaf3bcdd84942ddaeb1084609",
+    "eligible": 9822,
+    "sampled": 9822,
+    "groups": 3856,
+    "unique_bp": 220118086,
+    "available_bp": 1017631744,
+    "max_draws": 425,
+    "known": {
+      "CDS": 1266941466,
+      "tRNA": 450128108,
+      "array": 180180535
+    },
+    "positive": {
+      "CDS": 484074660,
+      "tRNA": 4760455,
+      "array": 28267737
+    },
+    "updates_without_positive": {
+      "CDS": 0,
+      "tRNA": 0,
+      "array": 0
+    },
+    "positive_loss_share": {
+      "CDS": 0.26156667725816773,
+      "tRNA": 0.012692179207281926,
+      "array": 0.03419661929446305
+    }
+  }
+}

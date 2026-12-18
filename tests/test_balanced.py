@@ -105,3 +105,46 @@ def test_rank_rotation_is_seekable_and_preserves_pairs(small, size):
         for step in reversed(range(12, 12 + size)):
             assigned.extend(rank_events(Repeat(), cfg, step, rank, size))
         assert sorted(assigned, key=repr) == sorted(events, key=repr)
+
+
+def test_frozen_storage_reuse_and_recovery(small, monkeypatch):
+    from genedetect.parallel import FrozenCache
+
+    corpus, cfg = small
+    sampler = make_sampler(corpus, cfg)
+    model = init(cfg, "cpu")
+    weight = model.encoder.embed_tokens.weight
+    cache = FrozenCache(model, sampler, cfg, "cpu", 70)
+    # A transient zero budget must only skip a short interval. Once there
+    # is capacity, a single allocation should span many refill boundaries.
+    reserve = 12 << 30
+    budgets = iter([reserve, reserve + 512 * weight.size(1) * weight.element_size()])
+    monkeypatch.setattr(torch.cuda, "mem_get_info", lambda: (next(budgets), 80 << 30))
+    for func in ("empty_cache", "synchronize", "memory_allocated", "max_memory_allocated"):
+        monkeypatch.setattr(torch.cuda, func, lambda: 0)
+    assert cache.get(1) == {} and cache.until == 32
+    ref = init(cfg, "cpu")
+    opt, ref_opt = optimizer(model, cfg), optimizer(ref, cfg)
+    storage = None
+    boundaries = set()
+    for step in range(33, 43):
+        features = cache.get(step)
+        assert features
+        if storage is None:
+            storage = cache.storage
+        assert storage is cache.storage
+        boundaries.add(cache.until)
+        events = rank_events(sampler, cfg, step, 0, 1)
+        assert all(w in features for e in events for w in (e.main, e.short) if w)
+        a = update(model, opt, corpus, sampler, cfg, "cpu", step, features)
+        b = update(ref, ref_opt, corpus, sampler, cfg, "cpu", step)
+        assert a["loss"] == pytest.approx(b["loss"])
+    assert len(boundaries) >= 3
+    for x, y in zip(ref.parameters(), model.parameters(), strict=True):
+        torch.testing.assert_close(x, y, atol=1e-6, rtol=1e-5)
+
+
+def test_ten_epoch_config():
+    cfg = settings("configs/balanced_10e.json")
+    assert cfg["steps"] * cfg["accumulate"] == 10 * 9822
+    assert cfg == dict(settings("configs/balanced.json"), steps=24555, warmup=1228)
