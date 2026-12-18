@@ -2,7 +2,7 @@
 # Local handoff archives. Run from the repository root after CPU verification.
 set -euo pipefail
 mkdir -p dist
-sources=(qb4_runs/run*.sh README.md CLAUDE.md .gitignore pyproject.toml requirements.txt requirements-dev.txt configs scripts genedetect tests docs)
+sources=(qb4_runs/run*.sh README.md CLAUDE.md .gitignore pyproject.toml requirements.txt requirements-dev.txt requirements-gold.txt configs scripts genedetect tests docs)
 target=dist/GeneDetect-v1-ready.tar.zst
 tempdir=$(mktemp -d dist/pack.XXXXXX)
 trap 'rm -rf -- "$tempdir"' EXIT
