@@ -30,7 +30,8 @@ for id in "$@"; do
     mkdir "$state/$id"
     echo "$commit" > "$state/$id/commit"
     sbatch -A "$account" --parsable "qb4_runs/run$id.sh" "$commit" | tee "$state/$id/receipt"
-    job=$(awk 'NR==1 {split($1,a,";"); print a[1]}' "$state/$id/receipt")
+    # Qb4 writes allocation and charge notices to stdout before the parsable ID.
+    job=$(awk '$1 ~ /^[0-9]+(;[^;]+)?$/ {split($1,a,";"); print a[1]; exit}' "$state/$id/receipt")
     [[ $job =~ ^[0-9]+$ ]] || { echo "Check squeue before any retry"; exit 1; }
     echo "run$id job=$job"
 done
