@@ -53,8 +53,11 @@ def evaluate(model, corpus, cfg, device, split, panels, limit=None):
     groups = defaultdict(Metrics)
     anchors = defaultdict(Counter)
     parent_groups = defaultdict(set)
-    for i, r in enumerate(rows_for(corpus, split, panels)):
-        if limit is not None and i >= limit:
+    held_out = set(cfg.get("exclude_groups", ()))
+    for r in rows_for(corpus, split, panels):
+        if corpus.parents[r["id"]]["group"] in held_out:
+            continue
+        if limit is not None and totals.records >= limit:
             break
         parent = corpus.parents[r["id"]]
         view = corpus.view(Window(r["id"], r["start"], r["length"]))

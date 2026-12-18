@@ -1,0 +1,62 @@
+{
+  "configs/v1.json": {
+    "events": 10000,
+    "event_sha256": "73bc1d9b4c0f3389614bade9b3ad8e4a794896663c7e44494e9f68e6e131bf4d",
+    "eligible": 9845,
+    "sampled": 3973,
+    "groups": 3172,
+    "unique_bp": 37628136,
+    "available_bp": 1020525386,
+    "max_draws": 34,
+    "known": {
+      "CDS": 126484218,
+      "tRNA": 36950228,
+      "array": 14338304
+    },
+    "positive": {
+      "CDS": 48715899,
+      "tRNA": 324212,
+      "array": 2301763
+    },
+    "updates_without_positive": {
+      "CDS": 0,
+      "tRNA": 1040,
+      "array": 1054
+    },
+    "positive_loss_share": {
+      "CDS": 0.28830573379861246,
+      "tRNA": 0.003030096015964597,
+      "array": 0.0269475606282552
+    }
+  },
+  "configs/balanced.json": {
+    "events": 20000,
+    "event_sha256": "8ed71b9a3f5794755fd0a2647a457903059d1f57cb648f20e5d4711a7eb9741a",
+    "eligible": 9822,
+    "sampled": 9822,
+    "groups": 3856,
+    "unique_bp": 71067411,
+    "available_bp": 1017631744,
+    "max_draws": 147,
+    "known": {
+      "CDS": 257213506,
+      "tRNA": 91946408,
+      "array": 37321732
+    },
+    "positive": {
+      "CDS": 97454527,
+      "tRNA": 1486645,
+      "array": 5708471
+    },
+    "updates_without_positive": {
+      "CDS": 0,
+      "tRNA": 0,
+      "array": 0
+    },
+    "positive_loss_share": {
+      "CDS": 0.25990096013570435,
+      "tRNA": 0.015212702035920572,
+      "array": 0.03407280173565926
+    }
+  }
+}

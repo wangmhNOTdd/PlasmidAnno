@@ -6,11 +6,13 @@ import math
 from pathlib import Path
 
 import torch
+import torch.distributed as dist
 import torch.nn.functional as F
 
 from . import CHANNELS, GROUPS, TASKS
-from .data import Sampler
+from .data import BalancedSampler, Sampler
 from .model import build_model, encode
+from .parallel import rank_events, sum_gradients, world
 
 
 def settings(path):
@@ -20,6 +22,16 @@ def settings(path):
 
 
 def validate(cfg):
+    if cfg.get("sampler", "legacy") not in ("legacy", "balanced"):
+        raise ValueError("Invalid sampler")
+    if cfg.get("sampler") == "balanced":
+        if cfg["accumulate"] != 4 or tuple(cfg["tasks"]) != TASKS:
+            raise ValueError("Balanced sampling requires all tasks and four events")
+    elif cfg.get("exclude_groups"):
+        raise ValueError("Holdout groups require the balanced sampler")
+    w = cfg.get("trna_positive_weight", 1)
+    if not math.isfinite(w) or w < 1:
+        raise ValueError("Invalid tRNA weight")
     if not 0 <= cfg["alpha"] <= 1 or not 0.5 <= cfg["confidence"] <= 1 or cfg["edge"] < 0:
         raise ValueError("Invalid consistency configuration")
     if (
@@ -47,6 +59,10 @@ def init(cfg, device):
 
 
 def make_sampler(corpus, cfg):
+    if cfg.get("sampler") == "balanced":
+        return BalancedSampler(
+            corpus, cfg["seed"], cfg["long_bp"], cfg["short_bp"], cfg["mix"], cfg["exclude_groups"]
+        )
     return Sampler(
         corpus,
         cfg["seed"],
@@ -68,20 +84,30 @@ def mixed_targets(y, known, teacher, alpha, confidence, edge):
     return torch.where(use, torch.lerp(y, teacher, alpha), y), use
 
 
-def masked_loss(logits, target, known, active):
+def masked_loss(logits, target, known, active, trna_weight=1, hard=None):
     """Each available task gets one vote regardless of channels or interval count."""
     mask = known.bool()
     err = F.binary_cross_entropy_with_logits(logits.float(), target.float(), reduction="none")
     err = err.masked_fill(~mask, 0)
     nums = torch.stack([err[:, cols].sum() for cols in GROUPS])
     dens = torch.stack([mask[:, cols].sum() for cols in GROUPS])
+    mass = dens
+    if trna_weight != 1:
+        # Weight by hard labels even for mixed targets. Keep the total vote per task.
+        y = target if hard is None else hard
+        extra = (trna_weight - 1) * y[:, 2:4].float() * mask[:, 2:4]
+        nums = torch.stack((nums[0], nums[1] + (err[:, 2:4] * extra).sum(), nums[2]))
+        mass = torch.stack((dens[0], dens[1] + extra.sum(), dens[2]))
     enabled = (dens > 0) & torch.as_tensor([k in active for k in TASKS], device=logits.device)
-    return ((nums / dens.clamp_min(1)) * enabled).sum() / enabled.sum().clamp_min(1), dens
+    return ((nums / mass.clamp_min(1)) * enabled).sum() / enabled.sum().clamp_min(1), dens
 
 
-def forward(model, view, device):
-    ids = torch.tensor(encode(view.sequence), device=device, dtype=torch.long)[None, :]
-    logits = model(ids, torch.ones_like(ids))[0].float()
+def forward(model, view, device, frozen=None):
+    if frozen is None:
+        ids = torch.tensor(encode(view.sequence), device=device, dtype=torch.long)[None, :]
+        logits = model(ids, torch.ones_like(ids))[0].float()
+    else:
+        logits = model.from_frozen(frozen)[0].float()
     return (
         logits,
         torch.as_tensor(view.labels, device=device, dtype=torch.float32),
@@ -89,21 +115,23 @@ def forward(model, view, device):
     )
 
 
-def event_loss(model, corpus, event, cfg, device):
+def event_loss(model, corpus, event, cfg, device, cache=None):
+    cache = {} if cache is None else cache
+    weight = cfg.get("trna_positive_weight", 1)
     main = corpus.view(event.main)
-    logits, labels, known = forward(model, main, device)
-    loss, counts = masked_loss(logits, labels, known, cfg["tasks"])
+    logits, labels, known = forward(model, main, device, cache.get(event.main))
+    loss, counts = masked_loss(logits, labels, known, cfg["tasks"], weight)
     transferred = counts.new_zeros(())
     if event.short:
         short = corpus.view(event.short)
         lo, hi = event.offset, event.offset + event.short.length
         if main.sequence[lo:hi] != short.sequence:
             raise RuntimeError("Paired views have different coordinates")
-        s_logits, y, mask = forward(model, short, device)
+        s_logits, hard, mask = forward(model, short, device, cache.get(event.short))
         y, eligible = mixed_targets(
-            y, mask & known[lo:hi], logits[lo:hi], cfg["alpha"], cfg["confidence"], cfg["edge"]
+            hard, mask & known[lo:hi], logits[lo:hi], cfg["alpha"], cfg["confidence"], cfg["edge"]
         )
-        short_loss, s_counts = masked_loss(s_logits, y, mask, cfg["tasks"])
+        short_loss, s_counts = masked_loss(s_logits, y, mask, cfg["tasks"], weight, hard)
         counts = counts + s_counts
         loss = (loss + short_loss) / 2
         transferred = eligible.sum() if cfg["alpha"] else transferred
@@ -123,7 +151,7 @@ def autocast(device, cfg):
     return torch.autocast(device_type=torch.device(device).type, dtype=torch.bfloat16, enabled=enabled)
 
 
-def update(model, opt, corpus, sampler, cfg, device, step):
+def update(model, opt, corpus, sampler, cfg, device, step, cache=None):
     """Step is one-based. Accumulate whole events so a pair has unit total weight."""
     model.train()
     warm = cfg["warmup"]
@@ -136,16 +164,22 @@ def update(model, opt, corpus, sampler, cfg, device, step):
         group["lr"] = group["base_lr"] * scale
     opt.zero_grad(set_to_none=True)
     total, counts, transferred, paired = 0, 0, 0, 0
-    for i in range(cfg["accumulate"]):
-        event = sampler.sample((step - 1) * cfg["accumulate"] + i)
+    rank, size = world()
+    for event in rank_events(sampler, cfg, step, rank, size):
         paired += int(event.short is not None)
         with autocast(device, cfg):
-            loss, mask_counts, soft = event_loss(model, corpus, event, cfg, device)
+            loss, mask_counts, soft = event_loss(model, corpus, event, cfg, device, cache)
             loss = loss / cfg["accumulate"]
         loss.backward()
         total += loss.detach()
         counts += mask_counts
         transferred += soft
+    if size > 1:
+        sum_gradients(model)
+        dist.all_reduce(total)
+        counters = torch.cat((counts, transferred.view(1), counts.new_tensor([paired])))
+        dist.all_reduce(counters)
+        counts, transferred, paired = counters[:-2], counters[-2], counters[-1].item()
     if not torch.isfinite(total):
         raise FloatingPointError("Non-finite training loss")
     norm = torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["clip_norm"], error_if_nonfinite=True)

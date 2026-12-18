@@ -105,7 +105,13 @@ def real_check(corpus, cfg, long):
         "trainable": sum(p.numel() for p in model.parameters() if p.requires_grad),
     }
     if long:
-        key = next(k for k, p in corpus.parents.items() if p["split"] == "train" and p["length"] >= 8192)
+        key = next(
+            k
+            for k, p in corpus.parents.items()
+            if p["split"] == "train"
+            and p["group"] not in cfg.get("exclude_groups", ())
+            and p["length"] >= 8192
+        )
         t = time.monotonic()
         prob = predict(model, corpus.view(Window(key, 0, 8192)).sequence, "cpu")
         require(prob.shape == (8192, 5), "Long forward shape mismatch")
@@ -122,7 +128,7 @@ def real_check(corpus, cfg, long):
         alpha=0.2,
         confidence=0.8,
         edge=8,
-        accumulate=3,
+        accumulate=4 if cfg.get("sampler") == "balanced" else 3,
         steps=2,
         warmup=1,
         bf16=False,
@@ -132,7 +138,7 @@ def real_check(corpus, cfg, long):
     for i in range(100):
         event = sampler.sample(i)
         if event.short and not any("N" in corpus.view(w).sequence for w in (event.main, event.short)):
-            bank.setdefault(event.focus, event)
+            bank.setdefault(event.focus if event.focus is not None else 0, event)
         if len(bank) == 3:
             break
     require(len(bank) == 3, "Cannot find paired train examples covering all tasks")
@@ -143,7 +149,8 @@ def real_check(corpus, cfg, long):
 
     opt = optimizer(model, demo)
     before = model.head.weight.detach().clone()
-    out["temporary_update"] = update(model, opt, corpus, Fixed(), demo, "cpu", 1)
+    plan = sampler if cfg.get("sampler") == "balanced" else Fixed()
+    out["temporary_update"] = update(model, opt, corpus, plan, demo, "cpu", 1)
     require(all(out["temporary_update"]["known"].values()), "Missing supervision")
     require(out["temporary_update"]["softened"] > 0, "No aligned targets")
     require((model.head.weight != before).any(dim=1).all(), "Inactive head channel")

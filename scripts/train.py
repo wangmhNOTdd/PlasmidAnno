@@ -2,9 +2,14 @@
 
 import argparse
 import json
+import os
+import time
+from contextlib import nullcontext
+from datetime import timedelta
 from pathlib import Path
 
 import torch
+import torch.distributed as dist
 
 from genedetect.data import Corpus
 from genedetect.engine import (
@@ -19,9 +24,13 @@ from genedetect.engine import (
     validate,
 )
 from genedetect.evaluation import evaluate, summary, write_report
+from genedetect.parallel import FrozenCache, world
 
 
-def run(cfg, device, out, resume=False, until=None):
+def run(cfg, device, out, resume=False, until=None, prefetch=False):
+    rank, size = world()
+    if cfg["accumulate"] % size:
+        raise ValueError("accumulate must be divisible by world size")
     validate(cfg)
     stop = cfg["steps"] if until is None else until
     if not 1 <= stop <= cfg["steps"]:
@@ -43,28 +52,42 @@ def run(cfg, device, out, resume=False, until=None):
         if start >= stop:
             raise ValueError("Run already at or past --until")
     else:
-        if out.exists() and any(out.iterdir()):
+        if rank == 0 and out.exists() and any(out.iterdir()):
             raise ValueError("Run directory is not empty. Use --resume or a new --out.")
         out.mkdir(parents=True, exist_ok=True)
         base_hash = base_digest(cfg)
         model = init(cfg, device)
         opt = optimizer(model, cfg)
         start, best = 0, None
-        write_report(out / "config.json", cfg)
-        write_report(
-            out / "run.json",
-            dict(
-                base_hash=base_hash,
-                corpus=corpus.digest,
-                torch=str(torch.__version__),
-                device=str(device),
-                parameters=sum(p.numel() for p in model.parameters()),
-                trainable=sum(p.numel() for p in model.parameters() if p.requires_grad),
-            ),
-        )
-    with (out / "steps.jsonl").open("a", buffering=1) as log:
+        if rank == 0:
+            write_report(out / "config.json", cfg)
+            write_report(
+                out / "run.json",
+                dict(
+                    base_hash=base_hash,
+                    corpus=corpus.digest,
+                    torch=str(torch.__version__),
+                    world_size=size,
+                    prefetch=prefetch,
+                    device=str(device),
+                    parameters=sum(p.numel() for p in model.parameters()),
+                    trainable=sum(p.numel() for p in model.parameters() if p.requires_grad),
+                ),
+            )
+    if size > 1:
+        with torch.no_grad():
+            for param in model.parameters():
+                if param.requires_grad:
+                    dist.broadcast(param, src=0)
+    cache = FrozenCache(model, sampler, cfg, device, stop) if prefetch else None
+    log_file = (out / "steps.jsonl").open("a", buffering=1) if rank == 0 else nullcontext()
+    started = time.monotonic()
+    with log_file as log:
         for step in range(start + 1, stop + 1):
-            stats = update(model, opt, corpus, sampler, cfg, device, step)
+            features = cache.get(step) if cache else None
+            stats = update(model, opt, corpus, sampler, cfg, device, step, features)
+            if rank:
+                continue
             validate_now = step % cfg["validate_every"] == 0 or step == cfg["steps"]
             if validate_now:
                 result = evaluate(model, corpus, cfg, device, "val", ["monitor"])
@@ -76,10 +99,16 @@ def run(cfg, device, out, resume=False, until=None):
                     save(out / "best.pt", model, cfg, corpus.digest, base_hash, step, best=best)
             if validate_now or step == stop or step % 50 == 0:
                 save(last, model, cfg, corpus.digest, base_hash, step, opt, best)
+            stats["seconds_per_update"] = (time.monotonic() - started) / (step - start)
+            if torch.device(device).type == "cuda":
+                stats["peak_mib"] = torch.cuda.max_memory_allocated() >> 20
             text = json.dumps(stats, allow_nan=False)
             print(text, file=log)
             if validate_now or step == stop or step == 1 or step % 10 == 0:
                 print(text, flush=True)
+
+    if size > 1:
+        dist.barrier()
 
 
 def main():
@@ -93,6 +122,7 @@ def main():
     )
     parser.add_argument("--alpha", type=float, help="Use 0 for matched supervised control")
     parser.add_argument("--tiny", action="store_true", help="Two-step random encoder check only")
+    parser.add_argument("--prefetch", action="store_true", help="Batch the frozen prefix on CUDA")
     a = parser.parse_args()
     cfg = settings(a.config)
     if a.tiny:
@@ -106,13 +136,25 @@ def main():
             confidence=0.5,
             steps=2,
             warmup=1,
-            accumulate=3,
+            accumulate=4 if cfg.get("sampler") == "balanced" else 3,
             validate_every=2,
             bf16=False,
         )
     if a.alpha is not None:
         cfg["alpha"] = a.alpha
-    run(cfg, a.device, a.out, a.resume, a.until)
+    cuda = torch.device(a.device).type == "cuda"
+    if a.prefetch and not cuda:
+        parser.error("--prefetch requires CUDA")
+    if int(os.getenv("WORLD_SIZE", "1")) > 1:
+        if cuda:
+            torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))
+            a.device = "cuda"
+        dist.init_process_group("nccl" if cuda else "gloo", timeout=timedelta(minutes=30))
+    try:
+        run(cfg, a.device, a.out, a.resume, a.until, a.prefetch)
+    finally:
+        if dist.is_initialized():
+            dist.destroy_process_group()
 
 
 if __name__ == "__main__":

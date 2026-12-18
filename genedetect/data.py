@@ -142,6 +142,9 @@ class Sampler:
         mode = rng.choices(("long", "short", "pair"), weights=self.mix)[0]
         focus = rng.choice(self.tasks) if rng.random() < self.fraction else None
         key = rng.choice(rng.choice(self.pools[focus]))
+        return self._crop(rng, mode, focus, key)
+
+    def _crop(self, rng, mode, focus, key, anchor=None):
         parent = self.corpus.parents[key]
         n = parent["length"]
         length = min(self.width, n)
@@ -154,8 +157,10 @@ class Sampler:
         if focus is None:
             start = rng.randrange(n if parent["circular"] else n - width + 1)
         else:
-            spans = self.corpus.features(key)
-            a, b, _ = rng.choice(spans[spans[:, 2] // 2 == focus]).tolist()
+            if anchor is None:
+                spans = self.corpus.features(key)
+                anchor = rng.choice(spans[spans[:, 2] // 2 == focus]).tolist()
+            a, b, _ = anchor
             how = rng.choice(("intact", "partial")) if mode != "long" else "intersect"
             ranges = anchor_range(n, a, b, width, how) or anchor_range(n, a, b, width, "intersect")
             start = choose_start(rng, ranges)
@@ -167,3 +172,72 @@ class Sampler:
         else:
             offset = rng.randint(max(0, start + length - n), min(start, length - width))
         return Event(Window(key, (start - offset) % n, length), short, offset, focus)
+
+
+class BalancedSampler(Sampler):
+    """Two parents, one tRNA interval and one array interval per global update."""
+
+    def __init__(self, corpus, seed, long_bp, short_bp, mix, exclude_groups):
+        super().__init__(corpus, seed, long_bp, short_bp, mix, 0)
+        excluded = set(exclude_groups)
+        if excluded.difference(r["group"] for r in corpus.parents.values()):
+            raise ValueError("Unknown holdout group")
+        self.decks = {None: defaultdict(list), 1: defaultdict(list), 2: defaultdict(list)}
+        for key, p in corpus.parents.items():
+            g = p["group"]
+            if p["split"] != "train" or g in excluded:
+                continue
+            self.decks[None][g].append((key, None))
+            if any(p["counts"][1:]):
+                for a, b, channel in corpus.features(key).tolist():
+                    if channel >= 2:
+                        self.decks[channel // 2][g].append((key, (a, b, channel)))
+        self.sizes = {t: sum(map(len, groups.values())) for t, groups in self.decks.items()}
+        if not all(self.sizes.values()):
+            raise ValueError("Empty sampling pool after holdout")
+        # After every rare interval was targeted once, rotate through groups,
+        # then parents. Otherwise many-copy plasmids can dominate every cycle.
+        self.by_group = {}
+        for task in (1, 2):
+            groups = {}
+            for g, entries in self.decks[task].items():
+                group = defaultdict(list)
+                for key, anchor in entries:
+                    group[key].append(anchor)
+                groups[g] = list(group.items())
+            self.by_group[task] = groups
+        self._orders = {}
+
+    def _draw(self, task, index):
+        if task is not None and index >= self.sizes[task]:
+            groups = self.by_group[task]
+            epoch, pos = divmod(index - self.sizes[task], len(groups))
+            tag = ("repeat", task, epoch)
+            if tag not in self._orders:
+                rng = random.Random(f"{self.seed}/repeat/{task}/{epoch}")
+                self._orders[tag] = rng.sample(list(groups), len(groups))
+            g = self._orders[tag][pos]
+            parents = groups[g]
+            rng = random.Random(f"{self.seed}/group/{task}/{g}")
+            key, anchors = parents[(epoch + rng.randrange(len(parents))) % len(parents)]
+            return key, anchors[(epoch // len(parents) + rng.randrange(len(anchors))) % len(anchors)]
+        cycle, position = divmod(index, self.sizes[task])
+        if (task, cycle) not in self._orders:
+            # Spread each group over the cycle. Keep original lists immutable
+            # so that resume can reconstruct an arbitrary cycle directly.
+            rng = random.Random(f"{self.seed}/deck/{task}/{cycle}")
+            order = []
+            for values in self.decks[task].values():
+                phase = rng.random()
+                for i, value in enumerate(rng.sample(values, len(values))):
+                    order.append(((i + phase) / len(values), value))
+            self._orders[task, cycle] = [v for _, v in sorted(order)]
+        return self._orders[task, cycle][position]
+
+    def sample(self, index):
+        step, slot = divmod(index, 4)
+        focus = (None, None, 1, 2)[slot]
+        key, anchor = self._draw(focus, 2 * step + slot if focus is None else step)
+        rng = random.Random(f"{self.seed}/event/{index}")
+        mode = rng.choices(("long", "short", "pair"), weights=self.mix)[0]
+        return self._crop(rng, mode, focus, key, anchor)

@@ -140,20 +140,22 @@ class _Encoder(nn.Module):
         self.norm = _RMSNorm(cfg.hidden_size)
         self.head_dim = cfg.head_dim
 
-    def forward(self, ids, attention_mask):
-        h = self.embed_tokens(ids)
+    def blocks(self, h, mask, start, end):
         # Build rotary factors once per padded batch, always in float32.
-        with torch.autocast(device_type=ids.device.type, enabled=False):
-            powers = torch.arange(0, self.head_dim, 2, device=ids.device).float() / self.head_dim
+        with torch.autocast(device_type=h.device.type, enabled=False):
+            powers = torch.arange(0, self.head_dim, 2, device=h.device).float() / self.head_dim
             frequencies = 1.0 / (500000.0**powers)
-            angles = torch.outer(torch.arange(ids.size(1), device=ids.device).float(), frequencies)
+            angles = torch.outer(torch.arange(h.size(1), device=h.device).float(), frequencies)
             angles = torch.cat((angles, angles), -1)
             cos, sin = angles.cos(), angles.sin()
+        for i in range(start, end):
+            h = self.layers[i](h, mask, cos, sin)
+        return h
+
+    def forward(self, ids, attention_mask):
         # Broadcast valid keys. Drop the mask on uniform batches to allow flash SDPA.
         mask = None if attention_mask.all() else attention_mask.bool()[:, None, None, :]
-        for layer in self.layers:
-            h = layer(h, mask, cos, sin)
-        return self.norm(h)
+        return self.norm(self.blocks(self.embed_tokens(ids), mask, 0, len(self.layers)))
 
 
 class GeneDetect(nn.Module):
@@ -164,12 +166,22 @@ class GeneDetect(nn.Module):
         if not 0 <= unfreeze <= len(encoder.layers):
             raise ValueError(f"unfreeze must be between 0 and {len(encoder.layers)}")
         self.encoder = encoder.requires_grad_(False)
+        self.split = len(encoder.layers) - unfreeze
         if unfreeze:
             self.encoder.layers[-unfreeze:].requires_grad_(True)
             self.encoder.norm.requires_grad_(True)
         self.head = nn.Linear(encoder.embed_tokens.embedding_dim, len(CHANNELS))
         nn.init.normal_(self.head.weight, std=0.02)
         nn.init.zeros_(self.head.bias)
+
+    @torch.no_grad()
+    def frozen(self, ids):
+        """Equal-length, unpadded views. The frozen encoder contains no dropout."""
+        return self.encoder.blocks(self.encoder.embed_tokens(ids), None, 0, self.split)
+
+    def from_frozen(self, h):
+        h = self.encoder.blocks(h, None, self.split, len(self.encoder.layers))
+        return self.head(self.encoder.norm(h))
 
     def forward(self, input_ids, attention_mask):
         if input_ids.ndim != 2 or attention_mask.shape != input_ids.shape:
