@@ -1,0 +1,18 @@
+{
+  "ALL.CRISPR-Cas_list.tsv": {
+    "sha256": "a7dabd9d2a9e60ac521fe0d5736c25f68723598266e6ff1d3514f851457792c2",
+    "url": "https://plasmidapi.deepomics.org/api/database/files/ALL/data/ALL.CRISPR-Cas_list.tsv/"
+  },
+  "ALL.trna_list.tsv": {
+    "sha256": "cb3780cf2f1ba0c61c38e4dbede8cf250d7b2b2adf2775476aba695bf17bdd5d",
+    "url": "https://plasmidapi.deepomics.org/api/database/files/ALL/data/ALL.trna_list.tsv/"
+  },
+  "COMPASS.plasmid_list.download.tsv": {
+    "sha256": "b895c53f23dd9d8d0508c7b3548d7af311087932c89b7bc3fa2761038b28d31a",
+    "url": "https://plasmidapi.deepomics.org/api/database/files/COMPASS/data/COMPASS.plasmid_list.download.tsv/"
+  },
+  "COMPASS.protein_list.tsv": {
+    "sha256": "c8510c98451b319d8b2baf35dc112d5abc481a975d78037dddf3f4aaf309887f",
+    "url": "https://plasmidapi.deepomics.org/api/database/files/COMPASS/data/COMPASS.protein_list.tsv/"
+  }
+}

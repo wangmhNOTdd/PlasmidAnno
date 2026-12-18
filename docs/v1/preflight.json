@@ -1,0 +1,65 @@
+{
+  "corpus": "0871a2db25f7486863576c3ea877c2acb40e4ba05763d175c04edc89c4d7d50f",
+  "panels": {
+    "test": {
+      "full": 1171,
+      "intact": 5556,
+      "partial": 6970,
+      "random": 5370
+    },
+    "val": {
+      "full": 1054,
+      "intact": 5704,
+      "monitor": 48,
+      "partial": 7055,
+      "random": 4998
+    }
+  },
+  "real_cpu": {
+    "checkpoint_exact": true,
+    "long_seconds": 39.6,
+    "long_shape": [
+      8192,
+      5
+    ],
+    "parameters": 493319685,
+    "temporary_update": {
+      "grad_norm": 1.5205265283584595,
+      "known": {
+        "CDS": 3840,
+        "array": 640,
+        "tRNA": 1280
+      },
+      "loss": 0.3501298129558563,
+      "lr": 0.0005,
+      "paired": 3,
+      "softened": 584,
+      "step": 1
+    },
+    "trainable": 35238405
+  },
+  "schedule": {
+    "bp": 63243169,
+    "events": 10000,
+    "lengths": {
+      "1024": 1193,
+      "2048": 1222,
+      "256": 1183,
+      "4096": 1117,
+      "512": 1216,
+      "8192": 6029,
+      "other": 967
+    },
+    "targeted": {
+      "CDS": 2056,
+      "array": 1933,
+      "random": 4066,
+      "tRNA": 1945
+    },
+    "views": {
+      "paired": 2927,
+      "single": 7073
+    }
+  },
+  "torch": "2.8.0+cpu"
+}

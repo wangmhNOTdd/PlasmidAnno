@@ -1,0 +1,22 @@
+{
+  "corpus": "0871a2db25f7486863576c3ea877c2acb40e4ba05763d175c04edc89c4d7d50f",
+  "counts": {
+    "test": {
+      "full": 1171,
+      "intact": 5556,
+      "partial": 6970,
+      "random": 5370
+    },
+    "val": {
+      "full": 1054,
+      "intact": 5704,
+      "monitor": 48,
+      "partial": 7055,
+      "random": 4998
+    }
+  },
+  "files": {
+    "test.jsonl": "e383b8ad097a423d79844aae8aa0b89ba0446dd5818e99baea1481468c5d0250",
+    "val.jsonl": "ba2b93e209d772d5f35820dbbbe15e6b113bd103de5fc407cbecab70f4d30c3e"
+  }
+}

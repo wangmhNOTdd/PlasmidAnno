@@ -1,0 +1,25 @@
+.venv/
+.bootstrap/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+data/
+artifacts/
+runs/
+*.part
+qb4_runs/artifacts_*/
+qb4_runs/.state/
+*.pt
+*.pth
+*.safetensors
+wandb/
+.env
+.env.*
+slurm-*.out
+
+# Local historical research archive, outside the v1 training checkout
+/docs/research/

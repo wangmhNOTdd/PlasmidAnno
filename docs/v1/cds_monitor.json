@@ -1,0 +1,6066 @@
+{
+  "by_panel": {
+    "monitor/2048/CDS/intact": {
+      "anchor": {
+        "eligible": 4,
+        "exact_hits": 1,
+        "half_covered": 3
+      },
+      "channels": {
+        "CDS+": {
+          "base": {
+            "f1": 0.8496003875030274,
+            "fn": 441,
+            "fp": 180,
+            "precision": 0.9069286452947259,
+            "recall": 0.7990888382687927,
+            "tp": 1754
+          },
+          "clipped_hits": 1,
+          "clipped_recall": 1.0,
+          "clipped_total": 1,
+          "decoded_base": {
+            "f1": 0.8496003875030274,
+            "fn": 441,
+            "fp": 180,
+            "precision": 0.9069286452947259,
+            "recall": 0.7990888382687927,
+            "tp": 1754
+          },
+          "edge_exact": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 1
+          },
+          "exact": {
+            "f1": 0.75,
+            "fn": 1,
+            "fp": 1,
+            "precision": 0.75,
+            "recall": 0.75,
+            "tp": 3
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.6666666666666666,
+            "fn": 1,
+            "fp": 1,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "tp": 2
+          },
+          "known_bases": 8192,
+          "known_negatives": 5997,
+          "unknown_bases": 0
+        },
+        "CDS-": {
+          "base": {
+            "f1": 0.9222419371673103,
+            "fn": 113,
+            "fp": 632,
+            "precision": 0.8748514851485149,
+            "recall": 0.975060693003752,
+            "tp": 4418
+          },
+          "clipped_hits": 0,
+          "clipped_recall": 0.0,
+          "clipped_total": 4,
+          "decoded_base": {
+            "f1": 0.9228198433420366,
+            "fn": 113,
+            "fp": 626,
+            "precision": 0.8758921490880254,
+            "recall": 0.975060693003752,
+            "tp": 4418
+          },
+          "edge_exact": {
+            "f1": 0.0,
+            "fn": 4,
+            "fp": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "exact": {
+            "f1": 0.11764705882352941,
+            "fn": 9,
+            "fp": 6,
+            "precision": 0.14285714285714285,
+            "recall": 0.1,
+            "tp": 1
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.18181818181818182,
+            "fn": 5,
+            "fp": 4,
+            "precision": 0.2,
+            "recall": 0.16666666666666666,
+            "tp": 1
+          },
+          "known_bases": 8192,
+          "known_negatives": 3661,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 8,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA+": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 12,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA-": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 10,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        }
+      },
+      "groups": 4,
+      "micro": {
+        "base": {
+          "f1": 0.90036469730124,
+          "fn": 554,
+          "fp": 812,
+          "precision": 0.8837342497136311,
+          "recall": 0.9176330657151353,
+          "tp": 6172
+        },
+        "clipped_hits": 1,
+        "clipped_recall": 0.2,
+        "clipped_total": 5,
+        "decoded_base": {
+          "f1": 0.900758902510216,
+          "fn": 554,
+          "fp": 806,
+          "precision": 0.884494124390943,
+          "recall": 0.9176330657151353,
+          "tp": 6172
+        },
+        "edge_exact": {
+          "f1": 0.25,
+          "fn": 4,
+          "fp": 2,
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "tp": 1
+        },
+        "exact": {
+          "f1": 0.32,
+          "fn": 10,
+          "fp": 7,
+          "precision": 0.36363636363636365,
+          "recall": 0.2857142857142857,
+          "tp": 4
+        },
+        "ignored_predictions": 30,
+        "ignored_references": 0,
+        "interior_exact": {
+          "f1": 0.35294117647058826,
+          "fn": 6,
+          "fp": 5,
+          "precision": 0.375,
+          "recall": 0.3333333333333333,
+          "tp": 3
+        },
+        "known_bases": 16384,
+        "known_negatives": 9658,
+        "unknown_bases": 24576
+      },
+      "records": 4,
+      "tasks": {
+        "CDS": {
+          "base": {
+            "f1": 0.90036469730124,
+            "fn": 554,
+            "fp": 812,
+            "precision": 0.8837342497136311,
+            "recall": 0.9176330657151353,
+            "tp": 6172
+          },
+          "clipped_hits": 1,
+          "clipped_recall": 0.2,
+          "clipped_total": 5,
+          "decoded_base": {
+            "f1": 0.900758902510216,
+            "fn": 554,
+            "fp": 806,
+            "precision": 0.884494124390943,
+            "recall": 0.9176330657151353,
+            "tp": 6172
+          },
+          "edge_exact": {
+            "f1": 0.25,
+            "fn": 4,
+            "fp": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.2,
+            "tp": 1
+          },
+          "exact": {
+            "f1": 0.32,
+            "fn": 10,
+            "fp": 7,
+            "precision": 0.36363636363636365,
+            "recall": 0.2857142857142857,
+            "tp": 4
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.35294117647058826,
+            "fn": 6,
+            "fp": 5,
+            "precision": 0.375,
+            "recall": 0.3333333333333333,
+            "tp": 3
+          },
+          "known_bases": 16384,
+          "known_negatives": 9658,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 8,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 22,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 16384
+        }
+      }
+    },
+    "monitor/2048/CDS/partial": {
+      "anchor": {
+        "eligible": 4,
+        "exact_hits": 4,
+        "half_covered": 4
+      },
+      "channels": {
+        "CDS+": {
+          "base": {
+            "f1": 0.8518206946280495,
+            "fn": 663,
+            "fp": 570,
+            "precision": 0.8614487117160914,
+            "recall": 0.842405514618493,
+            "tp": 3544
+          },
+          "clipped_hits": 3,
+          "clipped_recall": 0.75,
+          "clipped_total": 4,
+          "decoded_base": {
+            "f1": 0.8513091520538073,
+            "fn": 663,
+            "fp": 575,
+            "precision": 0.860403010439427,
+            "recall": 0.842405514618493,
+            "tp": 3544
+          },
+          "edge_exact": {
+            "f1": 0.8571428571428571,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.75,
+            "tp": 3
+          },
+          "exact": {
+            "f1": 0.47058823529411764,
+            "fn": 6,
+            "fp": 3,
+            "precision": 0.5714285714285714,
+            "recall": 0.4,
+            "tp": 4
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.2,
+            "fn": 5,
+            "fp": 3,
+            "precision": 0.25,
+            "recall": 0.16666666666666666,
+            "tp": 1
+          },
+          "known_bases": 8192,
+          "known_negatives": 3985,
+          "unknown_bases": 0
+        },
+        "CDS-": {
+          "base": {
+            "f1": 0.8540316308011408,
+            "fn": 407,
+            "fp": 156,
+            "precision": 0.913477537437604,
+            "recall": 0.8018500486854917,
+            "tp": 1647
+          },
+          "clipped_hits": 2,
+          "clipped_recall": 0.6666666666666666,
+          "clipped_total": 3,
+          "decoded_base": {
+            "f1": 0.8558115454310121,
+            "fn": 401,
+            "fp": 156,
+            "precision": 0.9137645107794361,
+            "recall": 0.8047711781888998,
+            "tp": 1653
+          },
+          "edge_exact": {
+            "f1": 0.8,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "tp": 2
+          },
+          "exact": {
+            "f1": 0.5714285714285714,
+            "fn": 2,
+            "fp": 1,
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "tp": 2
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "known_bases": 8192,
+          "known_negatives": 6138,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 6,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA+": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 7,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA-": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 11,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        }
+      },
+      "groups": 4,
+      "micro": {
+        "base": {
+          "f1": 0.852520939398916,
+          "fn": 1070,
+          "fp": 726,
+          "precision": 0.8773026871725537,
+          "recall": 0.8291007826225842,
+          "tp": 5191
+        },
+        "clipped_hits": 5,
+        "clipped_recall": 0.7142857142857143,
+        "clipped_total": 7,
+        "decoded_base": {
+          "f1": 0.8527360735089015,
+          "fn": 1064,
+          "fp": 731,
+          "precision": 0.8766869095816464,
+          "recall": 0.8300590959910558,
+          "tp": 5197
+        },
+        "edge_exact": {
+          "f1": 0.8333333333333334,
+          "fn": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "tp": 5
+        },
+        "exact": {
+          "f1": 0.5,
+          "fn": 8,
+          "fp": 4,
+          "precision": 0.6,
+          "recall": 0.42857142857142855,
+          "tp": 6
+        },
+        "ignored_predictions": 24,
+        "ignored_references": 0,
+        "interior_exact": {
+          "f1": 0.16666666666666666,
+          "fn": 6,
+          "fp": 4,
+          "precision": 0.2,
+          "recall": 0.14285714285714285,
+          "tp": 1
+        },
+        "known_bases": 16384,
+        "known_negatives": 10123,
+        "unknown_bases": 24576
+      },
+      "records": 4,
+      "tasks": {
+        "CDS": {
+          "base": {
+            "f1": 0.852520939398916,
+            "fn": 1070,
+            "fp": 726,
+            "precision": 0.8773026871725537,
+            "recall": 0.8291007826225842,
+            "tp": 5191
+          },
+          "clipped_hits": 5,
+          "clipped_recall": 0.7142857142857143,
+          "clipped_total": 7,
+          "decoded_base": {
+            "f1": 0.8527360735089015,
+            "fn": 1064,
+            "fp": 731,
+            "precision": 0.8766869095816464,
+            "recall": 0.8300590959910558,
+            "tp": 5197
+          },
+          "edge_exact": {
+            "f1": 0.8333333333333334,
+            "fn": 2,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.7142857142857143,
+            "tp": 5
+          },
+          "exact": {
+            "f1": 0.5,
+            "fn": 8,
+            "fp": 4,
+            "precision": 0.6,
+            "recall": 0.42857142857142855,
+            "tp": 6
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.16666666666666666,
+            "fn": 6,
+            "fp": 4,
+            "precision": 0.2,
+            "recall": 0.14285714285714285,
+            "tp": 1
+          },
+          "known_bases": 16384,
+          "known_negatives": 10123,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 6,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 18,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 16384
+        }
+      }
+    },
+    "monitor/2048/array/intact": {
+      "anchor": {
+        "skipped": 4
+      },
+      "channels": {
+        "CDS+": {
+          "base": {
+            "f1": 0.8821527992576554,
+            "fn": 381,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.789153292750415,
+            "tp": 1426
+          },
+          "clipped_hits": 0,
+          "clipped_recall": 0.0,
+          "clipped_total": 2,
+          "decoded_base": {
+            "f1": 0.8821527992576554,
+            "fn": 381,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.789153292750415,
+            "tp": 1426
+          },
+          "edge_exact": {
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "exact": {
+            "f1": 0.0,
+            "fn": 4,
+            "fp": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "known_bases": 8192,
+          "known_negatives": 6385,
+          "unknown_bases": 0
+        },
+        "CDS-": {
+          "base": {
+            "f1": 0.8083857442348008,
+            "fn": 872,
+            "fp": 42,
+            "precision": 0.9786802030456853,
+            "recall": 0.6885714285714286,
+            "tp": 1928
+          },
+          "clipped_hits": 1,
+          "clipped_recall": 0.3333333333333333,
+          "clipped_total": 3,
+          "decoded_base": {
+            "f1": 0.8083857442348008,
+            "fn": 872,
+            "fp": 42,
+            "precision": 0.9786802030456853,
+            "recall": 0.6885714285714286,
+            "tp": 1928
+          },
+          "edge_exact": {
+            "f1": 0.4,
+            "fn": 2,
+            "fp": 1,
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "tp": 1
+          },
+          "exact": {
+            "f1": 0.5454545454545454,
+            "fn": 4,
+            "fp": 1,
+            "precision": 0.75,
+            "recall": 0.42857142857142855,
+            "tp": 3
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.6666666666666666,
+            "fn": 2,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 2
+          },
+          "known_bases": 8192,
+          "known_negatives": 5392,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 4,
+          "ignored_references": 5,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA+": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 4,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA-": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 27,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        }
+      },
+      "groups": 4,
+      "micro": {
+        "base": {
+          "f1": 0.8381856803698613,
+          "fn": 1253,
+          "fp": 42,
+          "precision": 0.9876325088339223,
+          "recall": 0.7280225743433905,
+          "tp": 3354
+        },
+        "clipped_hits": 1,
+        "clipped_recall": 0.2,
+        "clipped_total": 5,
+        "decoded_base": {
+          "f1": 0.8381856803698613,
+          "fn": 1253,
+          "fp": 42,
+          "precision": 0.9876325088339223,
+          "recall": 0.7280225743433905,
+          "tp": 3354
+        },
+        "edge_exact": {
+          "f1": 0.25,
+          "fn": 4,
+          "fp": 2,
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "tp": 1
+        },
+        "exact": {
+          "f1": 0.375,
+          "fn": 8,
+          "fp": 2,
+          "precision": 0.6,
+          "recall": 0.2727272727272727,
+          "tp": 3
+        },
+        "ignored_predictions": 35,
+        "ignored_references": 5,
+        "interior_exact": {
+          "f1": 0.5,
+          "fn": 4,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "tp": 2
+        },
+        "known_bases": 16384,
+        "known_negatives": 11777,
+        "unknown_bases": 24576
+      },
+      "records": 4,
+      "tasks": {
+        "CDS": {
+          "base": {
+            "f1": 0.8381856803698613,
+            "fn": 1253,
+            "fp": 42,
+            "precision": 0.9876325088339223,
+            "recall": 0.7280225743433905,
+            "tp": 3354
+          },
+          "clipped_hits": 1,
+          "clipped_recall": 0.2,
+          "clipped_total": 5,
+          "decoded_base": {
+            "f1": 0.8381856803698613,
+            "fn": 1253,
+            "fp": 42,
+            "precision": 0.9876325088339223,
+            "recall": 0.7280225743433905,
+            "tp": 3354
+          },
+          "edge_exact": {
+            "f1": 0.25,
+            "fn": 4,
+            "fp": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.2,
+            "tp": 1
+          },
+          "exact": {
+            "f1": 0.375,
+            "fn": 8,
+            "fp": 2,
+            "precision": 0.6,
+            "recall": 0.2727272727272727,
+            "tp": 3
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.5,
+            "fn": 4,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "tp": 2
+          },
+          "known_bases": 16384,
+          "known_negatives": 11777,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 4,
+          "ignored_references": 5,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 31,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 16384
+        }
+      }
+    },
+    "monitor/2048/array/partial": {
+      "anchor": {
+        "skipped": 4
+      },
+      "channels": {
+        "CDS+": {
+          "base": {
+            "f1": 0.9005085823267641,
+            "fn": 626,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.8190228389708009,
+            "tp": 2833
+          },
+          "clipped_hits": 1,
+          "clipped_recall": 0.25,
+          "clipped_total": 4,
+          "decoded_base": {
+            "f1": 0.8997935524853105,
+            "fn": 626,
+            "fp": 5,
+            "precision": 0.9982381959126145,
+            "recall": 0.8190228389708009,
+            "tp": 2833
+          },
+          "edge_exact": {
+            "f1": 0.2857142857142857,
+            "fn": 3,
+            "fp": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.25,
+            "tp": 1
+          },
+          "exact": {
+            "f1": 0.4,
+            "fn": 7,
+            "fp": 2,
+            "precision": 0.6,
+            "recall": 0.3,
+            "tp": 3
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.5,
+            "fn": 4,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "tp": 2
+          },
+          "known_bases": 8192,
+          "known_negatives": 4733,
+          "unknown_bases": 0
+        },
+        "CDS-": {
+          "base": {
+            "f1": 0.8102893890675241,
+            "fn": 354,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.6810810810810811,
+            "tp": 756
+          },
+          "clipped_hits": 0,
+          "clipped_recall": 0.0,
+          "clipped_total": 2,
+          "decoded_base": {
+            "f1": 0.8102893890675241,
+            "fn": 354,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.6810810810810811,
+            "tp": 756
+          },
+          "edge_exact": {
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "exact": {
+            "f1": 0.4,
+            "fn": 3,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.25,
+            "tp": 1
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.6666666666666666,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 1
+          },
+          "known_bases": 8192,
+          "known_negatives": 7082,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 1,
+          "ignored_references": 4,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA+": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 1,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA-": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 43,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        }
+      },
+      "groups": 4,
+      "micro": {
+        "base": {
+          "f1": 0.8798725177739642,
+          "fn": 980,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.7855110527467717,
+          "tp": 3589
+        },
+        "clipped_hits": 1,
+        "clipped_recall": 0.16666666666666666,
+        "clipped_total": 6,
+        "decoded_base": {
+          "f1": 0.8793335783412961,
+          "fn": 980,
+          "fp": 5,
+          "precision": 0.9986087924318309,
+          "recall": 0.7855110527467717,
+          "tp": 3589
+        },
+        "edge_exact": {
+          "f1": 0.2222222222222222,
+          "fn": 5,
+          "fp": 2,
+          "precision": 0.3333333333333333,
+          "recall": 0.16666666666666666,
+          "tp": 1
+        },
+        "exact": {
+          "f1": 0.4,
+          "fn": 10,
+          "fp": 2,
+          "precision": 0.6666666666666666,
+          "recall": 0.2857142857142857,
+          "tp": 4
+        },
+        "ignored_predictions": 45,
+        "ignored_references": 4,
+        "interior_exact": {
+          "f1": 0.5454545454545454,
+          "fn": 5,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.375,
+          "tp": 3
+        },
+        "known_bases": 16384,
+        "known_negatives": 11815,
+        "unknown_bases": 24576
+      },
+      "records": 4,
+      "tasks": {
+        "CDS": {
+          "base": {
+            "f1": 0.8798725177739642,
+            "fn": 980,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.7855110527467717,
+            "tp": 3589
+          },
+          "clipped_hits": 1,
+          "clipped_recall": 0.16666666666666666,
+          "clipped_total": 6,
+          "decoded_base": {
+            "f1": 0.8793335783412961,
+            "fn": 980,
+            "fp": 5,
+            "precision": 0.9986087924318309,
+            "recall": 0.7855110527467717,
+            "tp": 3589
+          },
+          "edge_exact": {
+            "f1": 0.2222222222222222,
+            "fn": 5,
+            "fp": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.16666666666666666,
+            "tp": 1
+          },
+          "exact": {
+            "f1": 0.4,
+            "fn": 10,
+            "fp": 2,
+            "precision": 0.6666666666666666,
+            "recall": 0.2857142857142857,
+            "tp": 4
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.5454545454545454,
+            "fn": 5,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.375,
+            "tp": 3
+          },
+          "known_bases": 16384,
+          "known_negatives": 11815,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 1,
+          "ignored_references": 4,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 44,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 16384
+        }
+      }
+    },
+    "monitor/2048/tRNA/intact": {
+      "anchor": {
+        "skipped": 4
+      },
+      "channels": {
+        "CDS+": {
+          "base": {
+            "f1": 0.5846100877948012,
+            "fn": 619,
+            "fp": 1794,
+            "precision": 0.48625429553264604,
+            "recall": 0.7328441950798447,
+            "tp": 1698
+          },
+          "clipped_hits": 3,
+          "clipped_recall": 0.75,
+          "clipped_total": 4,
+          "decoded_base": {
+            "f1": 0.5846100877948012,
+            "fn": 619,
+            "fp": 1794,
+            "precision": 0.48625429553264604,
+            "recall": 0.7328441950798447,
+            "tp": 1698
+          },
+          "edge_exact": {
+            "f1": 0.6,
+            "fn": 1,
+            "fp": 3,
+            "precision": 0.5,
+            "recall": 0.75,
+            "tp": 3
+          },
+          "exact": {
+            "f1": 0.5454545454545454,
+            "fn": 1,
+            "fp": 4,
+            "precision": 0.42857142857142855,
+            "recall": 0.75,
+            "tp": 3
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.0,
+            "fn": 0,
+            "fp": 1,
+            "precision": 0.0,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 8192,
+          "known_negatives": 5875,
+          "unknown_bases": 0
+        },
+        "CDS-": {
+          "base": {
+            "f1": 0.5928853754940712,
+            "fn": 1331,
+            "fp": 523,
+            "precision": 0.7207688200747464,
+            "recall": 0.5035434539350988,
+            "tp": 1350
+          },
+          "clipped_hits": 0,
+          "clipped_recall": 0.0,
+          "clipped_total": 2,
+          "decoded_base": {
+            "f1": 0.5928853754940712,
+            "fn": 1331,
+            "fp": 523,
+            "precision": 0.7207688200747464,
+            "recall": 0.5035434539350988,
+            "tp": 1350
+          },
+          "edge_exact": {
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "exact": {
+            "f1": 0.0,
+            "fn": 5,
+            "fp": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.0,
+            "fn": 3,
+            "fp": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "known_bases": 8192,
+          "known_negatives": 5511,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 2,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA+": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 2,
+          "ignored_references": 6,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA-": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 31,
+          "ignored_references": 1,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        }
+      },
+      "groups": 4,
+      "micro": {
+        "base": {
+          "f1": 0.5882466467239217,
+          "fn": 1950,
+          "fp": 2317,
+          "precision": 0.5681267474370922,
+          "recall": 0.60984393757503,
+          "tp": 3048
+        },
+        "clipped_hits": 3,
+        "clipped_recall": 0.5,
+        "clipped_total": 6,
+        "decoded_base": {
+          "f1": 0.5882466467239217,
+          "fn": 1950,
+          "fp": 2317,
+          "precision": 0.5681267474370922,
+          "recall": 0.60984393757503,
+          "tp": 3048
+        },
+        "edge_exact": {
+          "f1": 0.46153846153846156,
+          "fn": 3,
+          "fp": 4,
+          "precision": 0.42857142857142855,
+          "recall": 0.5,
+          "tp": 3
+        },
+        "exact": {
+          "f1": 0.3333333333333333,
+          "fn": 6,
+          "fp": 6,
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "tp": 3
+        },
+        "ignored_predictions": 35,
+        "ignored_references": 7,
+        "interior_exact": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "known_bases": 16384,
+        "known_negatives": 11386,
+        "unknown_bases": 24576
+      },
+      "records": 4,
+      "tasks": {
+        "CDS": {
+          "base": {
+            "f1": 0.5882466467239217,
+            "fn": 1950,
+            "fp": 2317,
+            "precision": 0.5681267474370922,
+            "recall": 0.60984393757503,
+            "tp": 3048
+          },
+          "clipped_hits": 3,
+          "clipped_recall": 0.5,
+          "clipped_total": 6,
+          "decoded_base": {
+            "f1": 0.5882466467239217,
+            "fn": 1950,
+            "fp": 2317,
+            "precision": 0.5681267474370922,
+            "recall": 0.60984393757503,
+            "tp": 3048
+          },
+          "edge_exact": {
+            "f1": 0.46153846153846156,
+            "fn": 3,
+            "fp": 4,
+            "precision": 0.42857142857142855,
+            "recall": 0.5,
+            "tp": 3
+          },
+          "exact": {
+            "f1": 0.3333333333333333,
+            "fn": 6,
+            "fp": 6,
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "tp": 3
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.0,
+            "fn": 3,
+            "fp": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "known_bases": 16384,
+          "known_negatives": 11386,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 2,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 33,
+          "ignored_references": 7,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 16384
+        }
+      }
+    },
+    "monitor/2048/tRNA/partial": {
+      "anchor": {
+        "skipped": 4
+      },
+      "channels": {
+        "CDS+": {
+          "base": {
+            "f1": 0.695840554592721,
+            "fn": 0,
+            "fp": 1404,
+            "precision": 0.5335548172757475,
+            "recall": 1.0,
+            "tp": 1606
+          },
+          "clipped_hits": 1,
+          "clipped_recall": 1.0,
+          "clipped_total": 1,
+          "decoded_base": {
+            "f1": 0.695840554592721,
+            "fn": 0,
+            "fp": 1404,
+            "precision": 0.5335548172757475,
+            "recall": 1.0,
+            "tp": 1606
+          },
+          "edge_exact": {
+            "f1": 0.6666666666666666,
+            "fn": 0,
+            "fp": 1,
+            "precision": 0.5,
+            "recall": 1.0,
+            "tp": 1
+          },
+          "exact": {
+            "f1": 0.6666666666666666,
+            "fn": 0,
+            "fp": 2,
+            "precision": 0.5,
+            "recall": 1.0,
+            "tp": 2
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.6666666666666666,
+            "fn": 0,
+            "fp": 1,
+            "precision": 0.5,
+            "recall": 1.0,
+            "tp": 1
+          },
+          "known_bases": 8192,
+          "known_negatives": 6586,
+          "unknown_bases": 0
+        },
+        "CDS-": {
+          "base": {
+            "f1": 0.7197950377562028,
+            "fn": 1110,
+            "fp": 968,
+            "precision": 0.7338465768490514,
+            "recall": 0.7062715003969304,
+            "tp": 2669
+          },
+          "clipped_hits": 1,
+          "clipped_recall": 1.0,
+          "clipped_total": 1,
+          "decoded_base": {
+            "f1": 0.7197950377562028,
+            "fn": 1110,
+            "fp": 968,
+            "precision": 0.7338465768490514,
+            "recall": 0.7062715003969304,
+            "tp": 2669
+          },
+          "edge_exact": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 1
+          },
+          "exact": {
+            "f1": 0.3333333333333333,
+            "fn": 2,
+            "fp": 2,
+            "precision": 0.3333333333333333,
+            "recall": 0.3333333333333333,
+            "tp": 1
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "known_bases": 8192,
+          "known_negatives": 4413,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 4,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA+": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 3,
+          "ignored_references": 5,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA-": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 8,
+          "ignored_references": 2,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        }
+      },
+      "groups": 4,
+      "micro": {
+        "base": {
+          "f1": 0.7106050531914894,
+          "fn": 1110,
+          "fp": 2372,
+          "precision": 0.6431472844892433,
+          "recall": 0.7938718662952646,
+          "tp": 4275
+        },
+        "clipped_hits": 2,
+        "clipped_recall": 1.0,
+        "clipped_total": 2,
+        "decoded_base": {
+          "f1": 0.7106050531914894,
+          "fn": 1110,
+          "fp": 2372,
+          "precision": 0.6431472844892433,
+          "recall": 0.7938718662952646,
+          "tp": 4275
+        },
+        "edge_exact": {
+          "f1": 0.8,
+          "fn": 0,
+          "fp": 1,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "tp": 2
+        },
+        "exact": {
+          "f1": 0.5,
+          "fn": 2,
+          "fp": 4,
+          "precision": 0.42857142857142855,
+          "recall": 0.6,
+          "tp": 3
+        },
+        "ignored_predictions": 15,
+        "ignored_references": 7,
+        "interior_exact": {
+          "f1": 0.2857142857142857,
+          "fn": 2,
+          "fp": 3,
+          "precision": 0.25,
+          "recall": 0.3333333333333333,
+          "tp": 1
+        },
+        "known_bases": 16384,
+        "known_negatives": 10999,
+        "unknown_bases": 24576
+      },
+      "records": 4,
+      "tasks": {
+        "CDS": {
+          "base": {
+            "f1": 0.7106050531914894,
+            "fn": 1110,
+            "fp": 2372,
+            "precision": 0.6431472844892433,
+            "recall": 0.7938718662952646,
+            "tp": 4275
+          },
+          "clipped_hits": 2,
+          "clipped_recall": 1.0,
+          "clipped_total": 2,
+          "decoded_base": {
+            "f1": 0.7106050531914894,
+            "fn": 1110,
+            "fp": 2372,
+            "precision": 0.6431472844892433,
+            "recall": 0.7938718662952646,
+            "tp": 4275
+          },
+          "edge_exact": {
+            "f1": 0.8,
+            "fn": 0,
+            "fp": 1,
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "tp": 2
+          },
+          "exact": {
+            "f1": 0.5,
+            "fn": 2,
+            "fp": 4,
+            "precision": 0.42857142857142855,
+            "recall": 0.6,
+            "tp": 3
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.2857142857142857,
+            "fn": 2,
+            "fp": 3,
+            "precision": 0.25,
+            "recall": 0.3333333333333333,
+            "tp": 1
+          },
+          "known_bases": 16384,
+          "known_negatives": 10999,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 4,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 8192
+        },
+        "tRNA": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 11,
+          "ignored_references": 7,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 16384
+        }
+      }
+    },
+    "monitor/512/CDS/intact": {
+      "anchor": {
+        "eligible": 4,
+        "exact_hits": 2,
+        "half_covered": 3
+      },
+      "channels": {
+        "CDS+": {
+          "base": {
+            "f1": 0.8414481897627965,
+            "fn": 247,
+            "fp": 7,
+            "precision": 0.9897209985315712,
+            "recall": 0.7318132464712269,
+            "tp": 674
+          },
+          "clipped_hits": 1,
+          "clipped_recall": 0.5,
+          "clipped_total": 2,
+          "decoded_base": {
+            "f1": 0.8414481897627965,
+            "fn": 247,
+            "fp": 7,
+            "precision": 0.9897209985315712,
+            "recall": 0.7318132464712269,
+            "tp": 674
+          },
+          "edge_exact": {
+            "f1": 0.5,
+            "fn": 1,
+            "fp": 1,
+            "precision": 0.5,
+            "recall": 0.5,
+            "tp": 1
+          },
+          "exact": {
+            "f1": 0.3333333333333333,
+            "fn": 3,
+            "fp": 1,
+            "precision": 0.5,
+            "recall": 0.25,
+            "tp": 1
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "known_bases": 2048,
+          "known_negatives": 1127,
+          "unknown_bases": 0
+        },
+        "CDS-": {
+          "base": {
+            "f1": 0.9072426937738246,
+            "fn": 146,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.8302325581395349,
+            "tp": 714
+          },
+          "clipped_hits": 0,
+          "clipped_recall": 0.0,
+          "clipped_total": 2,
+          "decoded_base": {
+            "f1": 0.9072426937738246,
+            "fn": 146,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.8302325581395349,
+            "tp": 714
+          },
+          "edge_exact": {
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "exact": {
+            "f1": 0.6666666666666666,
+            "fn": 2,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 2
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 2
+          },
+          "known_bases": 2048,
+          "known_negatives": 1188,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 3,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA+": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 4,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA-": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 4,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        }
+      },
+      "groups": 4,
+      "micro": {
+        "base": {
+          "f1": 0.8740554156171285,
+          "fn": 393,
+          "fp": 7,
+          "precision": 0.9949820788530466,
+          "recall": 0.7793374508702976,
+          "tp": 1388
+        },
+        "clipped_hits": 1,
+        "clipped_recall": 0.25,
+        "clipped_total": 4,
+        "decoded_base": {
+          "f1": 0.8740554156171285,
+          "fn": 393,
+          "fp": 7,
+          "precision": 0.9949820788530466,
+          "recall": 0.7793374508702976,
+          "tp": 1388
+        },
+        "edge_exact": {
+          "f1": 0.3333333333333333,
+          "fn": 3,
+          "fp": 1,
+          "precision": 0.5,
+          "recall": 0.25,
+          "tp": 1
+        },
+        "exact": {
+          "f1": 0.5,
+          "fn": 5,
+          "fp": 1,
+          "precision": 0.75,
+          "recall": 0.375,
+          "tp": 3
+        },
+        "ignored_predictions": 11,
+        "ignored_references": 0,
+        "interior_exact": {
+          "f1": 0.6666666666666666,
+          "fn": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.5,
+          "tp": 2
+        },
+        "known_bases": 4096,
+        "known_negatives": 2315,
+        "unknown_bases": 6144
+      },
+      "records": 4,
+      "tasks": {
+        "CDS": {
+          "base": {
+            "f1": 0.8740554156171285,
+            "fn": 393,
+            "fp": 7,
+            "precision": 0.9949820788530466,
+            "recall": 0.7793374508702976,
+            "tp": 1388
+          },
+          "clipped_hits": 1,
+          "clipped_recall": 0.25,
+          "clipped_total": 4,
+          "decoded_base": {
+            "f1": 0.8740554156171285,
+            "fn": 393,
+            "fp": 7,
+            "precision": 0.9949820788530466,
+            "recall": 0.7793374508702976,
+            "tp": 1388
+          },
+          "edge_exact": {
+            "f1": 0.3333333333333333,
+            "fn": 3,
+            "fp": 1,
+            "precision": 0.5,
+            "recall": 0.25,
+            "tp": 1
+          },
+          "exact": {
+            "f1": 0.5,
+            "fn": 5,
+            "fp": 1,
+            "precision": 0.75,
+            "recall": 0.375,
+            "tp": 3
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 0.6666666666666666,
+            "fn": 2,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5,
+            "tp": 2
+          },
+          "known_bases": 4096,
+          "known_negatives": 2315,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 3,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 8,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 4096
+        }
+      }
+    },
+    "monitor/512/CDS/partial": {
+      "anchor": {
+        "eligible": 4,
+        "exact_hits": 3,
+        "half_covered": 3
+      },
+      "channels": {
+        "CDS+": {
+          "base": {
+            "f1": 0.4,
+            "fn": 78,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.25,
+            "tp": 26
+          },
+          "clipped_hits": 0,
+          "clipped_recall": 0.0,
+          "clipped_total": 1,
+          "decoded_base": {
+            "f1": 0.42424242424242425,
+            "fn": 76,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.2692307692307692,
+            "tp": 28
+          },
+          "edge_exact": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "exact": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 2048,
+          "known_negatives": 1944,
+          "unknown_bases": 0
+        },
+        "CDS-": {
+          "base": {
+            "f1": 0.9819455672325519,
+            "fn": 67,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.9645314981471678,
+            "tp": 1822
+          },
+          "clipped_hits": 4,
+          "clipped_recall": 0.8,
+          "clipped_total": 5,
+          "decoded_base": {
+            "f1": 0.9819455672325519,
+            "fn": 67,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.9645314981471678,
+            "tp": 1822
+          },
+          "edge_exact": {
+            "f1": 0.8888888888888888,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.8,
+            "tp": 4
+          },
+          "exact": {
+            "f1": 0.8888888888888888,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.8,
+            "tp": 4
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 2048,
+          "known_negatives": 159,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 4,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA+": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 4,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA-": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 4,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        }
+      },
+      "groups": 4,
+      "micro": {
+        "base": {
+          "f1": 0.9622494142150482,
+          "fn": 145,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.9272453587556447,
+          "tp": 1848
+        },
+        "clipped_hits": 4,
+        "clipped_recall": 0.6666666666666666,
+        "clipped_total": 6,
+        "decoded_base": {
+          "f1": 0.9627894873796513,
+          "fn": 143,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.9282488710486704,
+          "tp": 1850
+        },
+        "edge_exact": {
+          "f1": 0.7272727272727273,
+          "fn": 2,
+          "fp": 1,
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "tp": 4
+        },
+        "exact": {
+          "f1": 0.7272727272727273,
+          "fn": 2,
+          "fp": 1,
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "tp": 4
+        },
+        "ignored_predictions": 12,
+        "ignored_references": 0,
+        "interior_exact": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0
+        },
+        "known_bases": 4096,
+        "known_negatives": 2103,
+        "unknown_bases": 6144
+      },
+      "records": 4,
+      "tasks": {
+        "CDS": {
+          "base": {
+            "f1": 0.9622494142150482,
+            "fn": 145,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.9272453587556447,
+            "tp": 1848
+          },
+          "clipped_hits": 4,
+          "clipped_recall": 0.6666666666666666,
+          "clipped_total": 6,
+          "decoded_base": {
+            "f1": 0.9627894873796513,
+            "fn": 143,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.9282488710486704,
+            "tp": 1850
+          },
+          "edge_exact": {
+            "f1": 0.7272727272727273,
+            "fn": 2,
+            "fp": 1,
+            "precision": 0.8,
+            "recall": 0.6666666666666666,
+            "tp": 4
+          },
+          "exact": {
+            "f1": 0.7272727272727273,
+            "fn": 2,
+            "fp": 1,
+            "precision": 0.8,
+            "recall": 0.6666666666666666,
+            "tp": 4
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 4096,
+          "known_negatives": 2103,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 4,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 8,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 4096
+        }
+      }
+    },
+    "monitor/512/array/intact": {
+      "anchor": {
+        "skipped": 4
+      },
+      "channels": {
+        "CDS+": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 2048,
+          "known_negatives": 2048,
+          "unknown_bases": 0
+        },
+        "CDS-": {
+          "base": {
+            "f1": 0.0,
+            "fn": 90,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": 0.0,
+          "clipped_total": 1,
+          "decoded_base": {
+            "f1": 0.0,
+            "fn": 90,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "exact": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 2048,
+          "known_negatives": 1958,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 4,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA+": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA-": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 11,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        }
+      },
+      "groups": 4,
+      "micro": {
+        "base": {
+          "f1": 0.0,
+          "fn": 90,
+          "fp": 0,
+          "precision": null,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "clipped_hits": 0,
+        "clipped_recall": 0.0,
+        "clipped_total": 1,
+        "decoded_base": {
+          "f1": 0.0,
+          "fn": 90,
+          "fp": 0,
+          "precision": null,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "edge_exact": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": null,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "exact": {
+          "f1": 0.0,
+          "fn": 1,
+          "fp": 0,
+          "precision": null,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "ignored_predictions": 11,
+        "ignored_references": 4,
+        "interior_exact": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0
+        },
+        "known_bases": 4096,
+        "known_negatives": 4006,
+        "unknown_bases": 6144
+      },
+      "records": 4,
+      "tasks": {
+        "CDS": {
+          "base": {
+            "f1": 0.0,
+            "fn": 90,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": 0.0,
+          "clipped_total": 1,
+          "decoded_base": {
+            "f1": 0.0,
+            "fn": 90,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "exact": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 4096,
+          "known_negatives": 4006,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 4,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 11,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 4096
+        }
+      }
+    },
+    "monitor/512/array/partial": {
+      "anchor": {
+        "skipped": 4
+      },
+      "channels": {
+        "CDS+": {
+          "base": {
+            "f1": 0.0,
+            "fn": 719,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": 0.0,
+          "clipped_total": 3,
+          "decoded_base": {
+            "f1": 0.0,
+            "fn": 719,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": 0.0,
+            "fn": 3,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "exact": {
+            "f1": 0.0,
+            "fn": 3,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 2048,
+          "known_negatives": 1329,
+          "unknown_bases": 0
+        },
+        "CDS-": {
+          "base": {
+            "f1": 0.0,
+            "fn": 382,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": 0.0,
+          "clipped_total": 1,
+          "decoded_base": {
+            "f1": 0.0,
+            "fn": 382,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "exact": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 2048,
+          "known_negatives": 1666,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 4,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA+": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA-": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 1,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        }
+      },
+      "groups": 4,
+      "micro": {
+        "base": {
+          "f1": 0.0,
+          "fn": 1101,
+          "fp": 0,
+          "precision": null,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "clipped_hits": 0,
+        "clipped_recall": 0.0,
+        "clipped_total": 4,
+        "decoded_base": {
+          "f1": 0.0,
+          "fn": 1101,
+          "fp": 0,
+          "precision": null,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "edge_exact": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": null,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "exact": {
+          "f1": 0.0,
+          "fn": 4,
+          "fp": 0,
+          "precision": null,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "ignored_predictions": 1,
+        "ignored_references": 4,
+        "interior_exact": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0
+        },
+        "known_bases": 4096,
+        "known_negatives": 2995,
+        "unknown_bases": 6144
+      },
+      "records": 4,
+      "tasks": {
+        "CDS": {
+          "base": {
+            "f1": 0.0,
+            "fn": 1101,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": 0.0,
+          "clipped_total": 4,
+          "decoded_base": {
+            "f1": 0.0,
+            "fn": 1101,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": 0.0,
+            "fn": 4,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "exact": {
+            "f1": 0.0,
+            "fn": 4,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 4096,
+          "known_negatives": 2995,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 4,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 1,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 4096
+        }
+      }
+    },
+    "monitor/512/tRNA/intact": {
+      "anchor": {
+        "skipped": 4
+      },
+      "channels": {
+        "CDS+": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 2048,
+          "known_negatives": 2048,
+          "unknown_bases": 0
+        },
+        "CDS-": {
+          "base": {
+            "f1": 0.5939086294416244,
+            "fn": 110,
+            "fp": 210,
+            "precision": 0.527027027027027,
+            "recall": 0.6802325581395349,
+            "tp": 234
+          },
+          "clipped_hits": 1,
+          "clipped_recall": 0.5,
+          "clipped_total": 2,
+          "decoded_base": {
+            "f1": 0.5939086294416244,
+            "fn": 110,
+            "fp": 210,
+            "precision": 0.527027027027027,
+            "recall": 0.6802325581395349,
+            "tp": 234
+          },
+          "edge_exact": {
+            "f1": 0.5,
+            "fn": 1,
+            "fp": 1,
+            "precision": 0.5,
+            "recall": 0.5,
+            "tp": 1
+          },
+          "exact": {
+            "f1": 0.5,
+            "fn": 1,
+            "fp": 1,
+            "precision": 0.5,
+            "recall": 0.5,
+            "tp": 1
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 2048,
+          "known_negatives": 1704,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 5,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA+": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 2,
+          "ignored_references": 13,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA-": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 19,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        }
+      },
+      "groups": 4,
+      "micro": {
+        "base": {
+          "f1": 0.5939086294416244,
+          "fn": 110,
+          "fp": 210,
+          "precision": 0.527027027027027,
+          "recall": 0.6802325581395349,
+          "tp": 234
+        },
+        "clipped_hits": 1,
+        "clipped_recall": 0.5,
+        "clipped_total": 2,
+        "decoded_base": {
+          "f1": 0.5939086294416244,
+          "fn": 110,
+          "fp": 210,
+          "precision": 0.527027027027027,
+          "recall": 0.6802325581395349,
+          "tp": 234
+        },
+        "edge_exact": {
+          "f1": 0.5,
+          "fn": 1,
+          "fp": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "tp": 1
+        },
+        "exact": {
+          "f1": 0.5,
+          "fn": 1,
+          "fp": 1,
+          "precision": 0.5,
+          "recall": 0.5,
+          "tp": 1
+        },
+        "ignored_predictions": 26,
+        "ignored_references": 13,
+        "interior_exact": {
+          "f1": null,
+          "fn": 0,
+          "fp": 0,
+          "precision": null,
+          "recall": null,
+          "tp": 0
+        },
+        "known_bases": 4096,
+        "known_negatives": 3752,
+        "unknown_bases": 6144
+      },
+      "records": 4,
+      "tasks": {
+        "CDS": {
+          "base": {
+            "f1": 0.5939086294416244,
+            "fn": 110,
+            "fp": 210,
+            "precision": 0.527027027027027,
+            "recall": 0.6802325581395349,
+            "tp": 234
+          },
+          "clipped_hits": 1,
+          "clipped_recall": 0.5,
+          "clipped_total": 2,
+          "decoded_base": {
+            "f1": 0.5939086294416244,
+            "fn": 110,
+            "fp": 210,
+            "precision": 0.527027027027027,
+            "recall": 0.6802325581395349,
+            "tp": 234
+          },
+          "edge_exact": {
+            "f1": 0.5,
+            "fn": 1,
+            "fp": 1,
+            "precision": 0.5,
+            "recall": 0.5,
+            "tp": 1
+          },
+          "exact": {
+            "f1": 0.5,
+            "fn": 1,
+            "fp": 1,
+            "precision": 0.5,
+            "recall": 0.5,
+            "tp": 1
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 4096,
+          "known_negatives": 3752,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 5,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 21,
+          "ignored_references": 13,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 4096
+        }
+      }
+    },
+    "monitor/512/tRNA/partial": {
+      "anchor": {
+        "skipped": 4
+      },
+      "channels": {
+        "CDS+": {
+          "base": {
+            "f1": 0.7704918032786885,
+            "fn": 152,
+            "fp": 72,
+            "precision": 0.8392857142857143,
+            "recall": 0.7121212121212122,
+            "tp": 376
+          },
+          "clipped_hits": 0,
+          "clipped_recall": 0.0,
+          "clipped_total": 2,
+          "decoded_base": {
+            "f1": 0.7712820512820513,
+            "fn": 152,
+            "fp": 71,
+            "precision": 0.8411633109619687,
+            "recall": 0.7121212121212122,
+            "tp": 376
+          },
+          "edge_exact": {
+            "f1": 0.0,
+            "fn": 2,
+            "fp": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "exact": {
+            "f1": 0.4,
+            "fn": 2,
+            "fp": 1,
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "tp": 1
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 1
+          },
+          "known_bases": 2048,
+          "known_negatives": 1520,
+          "unknown_bases": 0
+        },
+        "CDS-": {
+          "base": {
+            "f1": 0.0,
+            "fn": 380,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": 0.0,
+          "clipped_total": 1,
+          "decoded_base": {
+            "f1": 0.0,
+            "fn": 380,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "exact": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 2048,
+          "known_negatives": 1668,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA+": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 5,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA-": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 3,
+          "ignored_references": 3,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        }
+      },
+      "groups": 4,
+      "micro": {
+        "base": {
+          "f1": 0.5545722713864307,
+          "fn": 532,
+          "fp": 72,
+          "precision": 0.8392857142857143,
+          "recall": 0.41409691629955947,
+          "tp": 376
+        },
+        "clipped_hits": 0,
+        "clipped_recall": 0.0,
+        "clipped_total": 3,
+        "decoded_base": {
+          "f1": 0.5549815498154982,
+          "fn": 532,
+          "fp": 71,
+          "precision": 0.8411633109619687,
+          "recall": 0.41409691629955947,
+          "tp": 376
+        },
+        "edge_exact": {
+          "f1": 0.0,
+          "fn": 3,
+          "fp": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "tp": 0
+        },
+        "exact": {
+          "f1": 0.3333333333333333,
+          "fn": 3,
+          "fp": 1,
+          "precision": 0.5,
+          "recall": 0.25,
+          "tp": 1
+        },
+        "ignored_predictions": 3,
+        "ignored_references": 8,
+        "interior_exact": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "tp": 1
+        },
+        "known_bases": 4096,
+        "known_negatives": 3188,
+        "unknown_bases": 6144
+      },
+      "records": 4,
+      "tasks": {
+        "CDS": {
+          "base": {
+            "f1": 0.5545722713864307,
+            "fn": 532,
+            "fp": 72,
+            "precision": 0.8392857142857143,
+            "recall": 0.41409691629955947,
+            "tp": 376
+          },
+          "clipped_hits": 0,
+          "clipped_recall": 0.0,
+          "clipped_total": 3,
+          "decoded_base": {
+            "f1": 0.5549815498154982,
+            "fn": 532,
+            "fp": 71,
+            "precision": 0.8411633109619687,
+            "recall": 0.41409691629955947,
+            "tp": 376
+          },
+          "edge_exact": {
+            "f1": 0.0,
+            "fn": 3,
+            "fp": 1,
+            "precision": 0.0,
+            "recall": 0.0,
+            "tp": 0
+          },
+          "exact": {
+            "f1": 0.3333333333333333,
+            "fn": 3,
+            "fp": 1,
+            "precision": 0.5,
+            "recall": 0.25,
+            "tp": 1
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "tp": 1
+          },
+          "known_bases": 4096,
+          "known_negatives": 3188,
+          "unknown_bases": 0
+        },
+        "array": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 0,
+          "ignored_references": 0,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 2048
+        },
+        "tRNA": {
+          "base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "clipped_hits": 0,
+          "clipped_recall": null,
+          "clipped_total": 0,
+          "decoded_base": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "edge_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "ignored_predictions": 3,
+          "ignored_references": 8,
+          "interior_exact": {
+            "f1": null,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null,
+            "tp": 0
+          },
+          "known_bases": 0,
+          "known_negatives": 0,
+          "unknown_bases": 4096
+        }
+      }
+    }
+  },
+  "channels": {
+    "CDS+": {
+      "base": {
+        "f1": 0.7780165796745472,
+        "fn": 3926,
+        "fp": 4027,
+        "precision": 0.77582943665108,
+        "recall": 0.7802160891227677,
+        "tp": 13937
+      },
+      "clipped_hits": 10,
+      "clipped_recall": 0.4166666666666667,
+      "clipped_total": 24,
+      "decoded_base": {
+        "f1": 0.7778893911490596,
+        "fn": 3924,
+        "fp": 4036,
+        "precision": 0.7754659248956884,
+        "recall": 0.7803280523988132,
+        "tp": 13939
+      },
+      "edge_exact": {
+        "f1": 0.45454545454545453,
+        "fn": 14,
+        "fp": 10,
+        "precision": 0.5,
+        "recall": 0.4166666666666667,
+        "tp": 10
+      },
+      "exact": {
+        "f1": 0.4358974358974359,
+        "fn": 28,
+        "fp": 16,
+        "precision": 0.5151515151515151,
+        "recall": 0.37777777777777777,
+        "tp": 17
+      },
+      "ignored_predictions": 0,
+      "ignored_references": 0,
+      "interior_exact": {
+        "f1": 0.4117647058823529,
+        "fn": 14,
+        "fp": 6,
+        "precision": 0.5384615384615384,
+        "recall": 0.3333333333333333,
+        "tp": 7
+      },
+      "known_bases": 61440,
+      "known_negatives": 43577,
+      "unknown_bases": 0
+    },
+    "CDS-": {
+      "base": {
+        "f1": 0.797454386820293,
+        "fn": 5362,
+        "fp": 2531,
+        "precision": 0.8599258398361835,
+        "recall": 0.743444976076555,
+        "tp": 15538
+      },
+      "clipped_hits": 9,
+      "clipped_recall": 0.3333333333333333,
+      "clipped_total": 27,
+      "decoded_base": {
+        "f1": 0.7977623238984834,
+        "fn": 5356,
+        "fp": 2525,
+        "precision": 0.8602579002711827,
+        "recall": 0.7437320574162679,
+        "tp": 15544
+      },
+      "edge_exact": {
+        "f1": 0.43902439024390244,
+        "fn": 18,
+        "fp": 5,
+        "precision": 0.6428571428571429,
+        "recall": 0.3333333333333333,
+        "tp": 9
+      },
+      "exact": {
+        "f1": 0.4,
+        "fn": 32,
+        "fp": 13,
+        "precision": 0.5357142857142857,
+        "recall": 0.3191489361702128,
+        "tp": 15
+      },
+      "ignored_predictions": 0,
+      "ignored_references": 0,
+      "interior_exact": {
+        "f1": 0.35294117647058826,
+        "fn": 14,
+        "fp": 8,
+        "precision": 0.42857142857142855,
+        "recall": 0.3,
+        "tp": 6
+      },
+      "known_bases": 61440,
+      "known_negatives": 40540,
+      "unknown_bases": 0
+    },
+    "array": {
+      "base": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "clipped_hits": 0,
+      "clipped_recall": null,
+      "clipped_total": 0,
+      "decoded_base": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "edge_exact": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "exact": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "ignored_predictions": 37,
+      "ignored_references": 17,
+      "interior_exact": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "known_bases": 0,
+      "known_negatives": 0,
+      "unknown_bases": 61440
+    },
+    "tRNA+": {
+      "base": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "clipped_hits": 0,
+      "clipped_recall": null,
+      "clipped_total": 0,
+      "decoded_base": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "edge_exact": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "exact": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "ignored_predictions": 39,
+      "ignored_references": 29,
+      "interior_exact": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "known_bases": 0,
+      "known_negatives": 0,
+      "unknown_bases": 61440
+    },
+    "tRNA-": {
+      "base": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "clipped_hits": 0,
+      "clipped_recall": null,
+      "clipped_total": 0,
+      "decoded_base": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "edge_exact": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "exact": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "ignored_predictions": 172,
+      "ignored_references": 6,
+      "interior_exact": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "known_bases": 0,
+      "known_negatives": 0,
+      "unknown_bases": 61440
+    }
+  },
+  "checkpoint": "original-CDS-weights",
+  "config": {
+    "accumulate": 4,
+    "alpha": 0.2,
+    "base": "artifacts/generanno",
+    "bf16": true,
+    "clip_norm": 1.0,
+    "confidence": 0.8,
+    "data": "data/v1",
+    "edge": 8,
+    "encoder_lr": 1e-05,
+    "focus_fraction": 0.6,
+    "head_lr": 0.0005,
+    "long_bp": 8192,
+    "min_gap": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "min_len": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "mix": [
+      40,
+      30,
+      30
+    ],
+    "overlap": 512,
+    "refine": 0,
+    "seed": 20261218,
+    "short_bp": [
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "steps": 2500,
+    "tasks": [
+      "CDS"
+    ],
+    "thresholds": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "unfreeze": 0,
+    "validate_every": 250,
+    "warmup": 125,
+    "weight_decay": 0.01
+  },
+  "corpus": "0871a2db25f7486863576c3ea877c2acb40e4ba05763d175c04edc89c4d7d50f",
+  "labels": "PlasmidScope silver, only parents annotated for each task",
+  "limit": null,
+  "micro": {
+    "base": {
+      "f1": 0.7881437510027274,
+      "fn": 9288,
+      "fp": 6558,
+      "precision": 0.8180001665140288,
+      "recall": 0.7603900626886464,
+      "tp": 29475
+    },
+    "clipped_hits": 19,
+    "clipped_recall": 0.37254901960784315,
+    "clipped_total": 51,
+    "decoded_base": {
+      "f1": 0.7882417420829602,
+      "fn": 9280,
+      "fp": 6561,
+      "precision": 0.8179724780823439,
+      "recall": 0.7605964450635916,
+      "tp": 29483
+    },
+    "edge_exact": {
+      "f1": 0.4470588235294118,
+      "fn": 32,
+      "fp": 15,
+      "precision": 0.5588235294117647,
+      "recall": 0.37254901960784315,
+      "tp": 19
+    },
+    "exact": {
+      "f1": 0.41830065359477125,
+      "fn": 60,
+      "fp": 29,
+      "precision": 0.5245901639344263,
+      "recall": 0.34782608695652173,
+      "tp": 32
+    },
+    "ignored_predictions": 248,
+    "ignored_references": 52,
+    "interior_exact": {
+      "f1": 0.38235294117647056,
+      "fn": 28,
+      "fp": 14,
+      "precision": 0.48148148148148145,
+      "recall": 0.3170731707317073,
+      "tp": 13
+    },
+    "known_bases": 122880,
+    "known_negatives": 84117,
+    "unknown_bases": 184320
+  },
+  "panels": [
+    "monitor"
+  ],
+  "records": 48,
+  "split": "val",
+  "step": 0,
+  "tasks": {
+    "CDS": {
+      "base": {
+        "f1": 0.7881437510027274,
+        "fn": 9288,
+        "fp": 6558,
+        "precision": 0.8180001665140288,
+        "recall": 0.7603900626886464,
+        "tp": 29475
+      },
+      "clipped_hits": 19,
+      "clipped_recall": 0.37254901960784315,
+      "clipped_total": 51,
+      "decoded_base": {
+        "f1": 0.7882417420829602,
+        "fn": 9280,
+        "fp": 6561,
+        "precision": 0.8179724780823439,
+        "recall": 0.7605964450635916,
+        "tp": 29483
+      },
+      "edge_exact": {
+        "f1": 0.4470588235294118,
+        "fn": 32,
+        "fp": 15,
+        "precision": 0.5588235294117647,
+        "recall": 0.37254901960784315,
+        "tp": 19
+      },
+      "exact": {
+        "f1": 0.41830065359477125,
+        "fn": 60,
+        "fp": 29,
+        "precision": 0.5245901639344263,
+        "recall": 0.34782608695652173,
+        "tp": 32
+      },
+      "ignored_predictions": 0,
+      "ignored_references": 0,
+      "interior_exact": {
+        "f1": 0.38235294117647056,
+        "fn": 28,
+        "fp": 14,
+        "precision": 0.48148148148148145,
+        "recall": 0.3170731707317073,
+        "tp": 13
+      },
+      "known_bases": 122880,
+      "known_negatives": 84117,
+      "unknown_bases": 0
+    },
+    "array": {
+      "base": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "clipped_hits": 0,
+      "clipped_recall": null,
+      "clipped_total": 0,
+      "decoded_base": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "edge_exact": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "exact": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "ignored_predictions": 37,
+      "ignored_references": 17,
+      "interior_exact": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "known_bases": 0,
+      "known_negatives": 0,
+      "unknown_bases": 61440
+    },
+    "tRNA": {
+      "base": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "clipped_hits": 0,
+      "clipped_recall": null,
+      "clipped_total": 0,
+      "decoded_base": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "edge_exact": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "exact": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "ignored_predictions": 211,
+      "ignored_references": 35,
+      "interior_exact": {
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "precision": null,
+        "recall": null,
+        "tp": 0
+      },
+      "known_bases": 0,
+      "known_negatives": 0,
+      "unknown_bases": 122880
+    }
+  }
+}

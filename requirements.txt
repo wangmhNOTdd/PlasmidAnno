@@ -1,0 +1,4 @@
+# Tested with Python 3.12. Install the appropriate PyTorch 2.8.0 wheel first.
+torch==2.8.0
+numpy==2.5.5
+safetensors==0.8.0

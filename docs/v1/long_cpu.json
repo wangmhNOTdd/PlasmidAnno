@@ -1,0 +1,13 @@
+{
+  "cpu_threads": 4,
+  "model_parameters": 493319685,
+  "trainable": 35238405,
+  "length": 8192,
+  "shape": [
+    8192,
+    5
+  ],
+  "elapsed_seconds": 39.37,
+  "finite": true,
+  "split": "train"
+}
