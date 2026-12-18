@@ -22,6 +22,9 @@ def rank_events(sampler, cfg, step, rank, size):
         return events
     # Pair the most expensive event with the cheapest on two GPUs.
     events.sort(key=lambda e: e.main.length + (e.short.length if e.short else 0))
+    # Rotate whole groups so one rank doesn't always cache the middle two
+    # events (often both 8192 bp). Both the planner and training use global step.
+    rank = (rank + step - 1) % size
     return [events[i + (rank if i // size % 2 == 0 else size - 1 - rank)] for i in range(0, n, size)]
 
 
@@ -83,7 +86,7 @@ class FrozenCache:
         torch.cuda.empty_cache()
         free, total = torch.cuda.mem_get_info()
         # Leave workspace for attention, the MLP, optimizer state, NCCL and validation.
-        available = max(0, free - max(14 << 30, int(0.18 * total)))
+        available = max(0, free - max(12 << 30, int(0.15 * total)))
         if self.limit is None:
             self.limit = available
         self.limit = min(available, self.limit)

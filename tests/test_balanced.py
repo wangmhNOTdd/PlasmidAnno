@@ -86,3 +86,22 @@ def test_cached_update_and_partition(small):
     assert a["known"] == b["known"] and a["loss"] == pytest.approx(b["loss"])
     for x, y in zip(ref.parameters(), model.parameters(), strict=True):
         torch.testing.assert_close(x, y, atol=1e-6, rtol=1e-5)
+
+
+@pytest.mark.parametrize("size", [2, 4])
+def test_rank_rotation_is_seekable_and_preserves_pairs(small, size):
+    c, cfg = small
+    sampler = make_sampler(c, cfg)
+    events = [sampler.sample(i) for i in range(cfg["accumulate"])]
+
+    class Repeat:
+        def sample(self, index):
+            return events[index % len(events)]
+
+    # Repeating the same four inputs should give every rank every event
+    # exactly once in a cycle, including when starting in the middle.
+    for rank in range(size):
+        assigned = []
+        for step in reversed(range(12, 12 + size)):
+            assigned.extend(rank_events(Repeat(), cfg, step, rank, size))
+        assert sorted(assigned, key=repr) == sorted(events, key=repr)
