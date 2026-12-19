@@ -126,6 +126,12 @@ class Metrics:
             self._counts[c].update(stats)
         self.records += 1
 
+    def merge(self, other):
+        """Pool integer counts across disjoint windows before computing ratios."""
+        for dest, src in zip(self._counts, other._counts, strict=True):
+            dest.update(src)
+        self.records += other.records
+
     def compute(self):
         """Pool counts over evaluable bases or intervals, then calculate rates."""
         return {

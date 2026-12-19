@@ -10,7 +10,7 @@ import torch.distributed as dist
 import torch.nn.functional as F
 
 from . import CHANNELS, GROUPS, TASKS
-from .data import BalancedSampler, Sampler
+from .data import BalancedSampler, CoverageSampler, Sampler, event_tag
 from .model import build_model, encode
 from .parallel import rank_events, sum_gradients, world
 
@@ -22,9 +22,14 @@ def settings(path):
 
 
 def validate(cfg):
-    if cfg.get("sampler", "legacy") not in ("legacy", "balanced"):
+    if cfg.get("sampler", "legacy") not in ("legacy", "balanced", "coverage"):
         raise ValueError("Invalid sampler")
-    if cfg.get("sampler") == "balanced":
+    if cfg.get("sampler") == "coverage":
+        if cfg["steps"] != cfg["epochs"] * cfg["validate_every"] or cfg["epochs"] < 1:
+            raise ValueError("Require one complete validation per epoch")
+        if cfg["accumulate"] != 4 or tuple(cfg["tasks"]) != TASKS:
+            raise ValueError("Coverage sampling requires four events and all tasks")
+    elif cfg.get("sampler") == "balanced":
         if cfg["accumulate"] != 4 or tuple(cfg["tasks"]) != TASKS:
             raise ValueError("Balanced sampling requires all tasks and four events")
     elif cfg.get("exclude_groups"):
@@ -59,6 +64,19 @@ def init(cfg, device):
 
 
 def make_sampler(corpus, cfg):
+    if cfg.get("sampler") == "coverage":
+        sampler = CoverageSampler(
+            corpus,
+            cfg["seed"],
+            cfg["long_bp"],
+            cfg["short_bp"],
+            cfg["overlap"],
+            cfg["exclude_groups"],
+            cfg["paired_fraction"],
+        )
+        if sampler.events != cfg["validate_every"] * cfg["accumulate"]:
+            raise ValueError("Coverage schedule does not match training corpus")
+        return sampler
     if cfg.get("sampler") == "balanced":
         return BalancedSampler(
             corpus, cfg["seed"], cfg["long_bp"], cfg["short_bp"], cfg["mix"], cfg["exclude_groups"]
@@ -165,7 +183,11 @@ def update(model, opt, corpus, sampler, cfg, device, step, cache=None):
     opt.zero_grad(set_to_none=True)
     total, counts, transferred, paired = 0, 0, 0, 0
     rank, size = world()
+    trace = cfg.get("sampler") == "coverage"
+    tag = 0
     for event in rank_events(sampler, cfg, step, rank, size):
+        if trace:
+            tag += event_tag(event)
         paired += int(event.short is not None)
         with autocast(device, cfg):
             loss, mask_counts, soft = event_loss(model, corpus, event, cfg, device, cache)
@@ -177,9 +199,10 @@ def update(model, opt, corpus, sampler, cfg, device, step, cache=None):
     if size > 1:
         sum_gradients(model)
         dist.all_reduce(total)
-        counters = torch.cat((counts, transferred.view(1), counts.new_tensor([paired])))
+        counters = torch.cat((counts, transferred.view(1), counts.new_tensor([paired, tag])))
         dist.all_reduce(counters)
-        counts, transferred, paired = counters[:-2], counters[-2], counters[-1].item()
+        counts, transferred = counters[:-3], counters[-3]
+        paired, tag = counters[-2:].tolist()
     if not torch.isfinite(total):
         raise FloatingPointError("Non-finite training loss")
     norm = torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["clip_norm"], error_if_nonfinite=True)
@@ -192,6 +215,7 @@ def update(model, opt, corpus, sampler, cfg, device, step, cache=None):
         known=dict(zip(TASKS, counts.tolist())),
         paired=paired,
         softened=int(transferred.item()),
+        **({"event_tag": tag} if trace else {}),
     )
 
 

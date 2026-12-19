@@ -241,3 +241,74 @@ class BalancedSampler(Sampler):
         rng = random.Random(f"{self.seed}/event/{index}")
         mode = rng.choices(("long", "short", "pair"), weights=self.mix)[0]
         return self._crop(rng, mode, focus, key, anchor)
+
+
+def event_tag(event):
+    """A small additive checksum for matching actual multi-rank updates to replay."""
+    return int.from_bytes(hashlib.sha256(repr(event).encode()).digest()[:7], "big")
+
+
+class CoverageSampler(Sampler):
+    """One epoch includes all tiles, plus one short view per rare reference."""
+
+    def __init__(self, corpus, seed, long_bp, short_bp, overlap, exclude_groups, paired_fraction):
+        super().__init__(corpus, seed, long_bp, short_bp, [1, 0, 0], 0)
+        excluded = set(exclude_groups)
+        if excluded.difference(p["group"] for p in corpus.parents.values()):
+            raise ValueError("Unknown holdout group")
+        if not 0 <= overlap < long_bp or not 0 <= paired_fraction <= 1:
+            raise ValueError("Invalid tiling or pairing")
+        self.paired_fraction = paired_fraction
+        self.parents = [
+            k for k, p in corpus.parents.items() if p["split"] == "train" and p["group"] not in excluded
+        ]
+        self.deck = []
+        for key in self.parents:
+            n = corpus.parents[key]["length"]
+            # Always include the rightmost base. On circles the entire grid
+            # is rotated together, so a random shift cannot introduce gaps.
+            for a in range(0, n, long_bp - overlap):
+                self.deck.append((key, min(a, max(n - long_bp, 0)), None))
+                if a + long_bp >= n:
+                    break
+        self.tiles = len(self.deck)
+        for key in self.parents:
+            if any(corpus.parents[key]["counts"][1:]):
+                for a, b, channel in corpus.features(key).tolist():
+                    if channel >= 2:
+                        self.deck.append((key, None, (a, b, channel)))
+        self.events = (len(self.deck) + 3) // 4 * 4
+        self.epoch = None
+
+    def _shuffle(self, epoch):
+        rng = random.Random(f"{self.seed}/coverage/{epoch}")
+        self.shifts = {
+            key: rng.randrange(p["length"]) if p["circular"] else 0
+            for key in self.parents
+            for p in [self.corpus.parents[key]]
+        }
+        self.order = list(range(self.events))
+        rng.shuffle(self.order)
+        self.epoch = epoch
+
+    def sample(self, index):
+        epoch, slot = divmod(index, self.events)
+        if epoch != self.epoch:
+            self._shuffle(epoch)
+        rng = random.Random(f"{self.seed}/view/{index}")
+        j = self.order[slot]
+        if j >= len(self.deck):
+            # Round up to a complete global batch, never drop the last tiles.
+            return self._crop(rng, "short", None, rng.choice(self.parents))
+        key, start, anchor = self.deck[j]
+        if anchor is not None:
+            return self._crop(rng, "short", anchor[2] // 2, key, anchor)
+        n = self.corpus.parents[key]["length"]
+        length = min(self.width, n)
+        main = Window(key, (start + self.shifts[key]) % n, length)
+        options = [w for w in self.short_bp if w < length]
+        if not options or rng.random() >= self.paired_fraction:
+            return Event(main, None, 0, None)
+        width = rng.choice(options)
+        offset = rng.randrange(length - width + 1)
+        return Event(main, Window(key, (main.start + offset) % n, width), offset, None)

@@ -25,6 +25,7 @@ from genedetect.engine import (
 )
 from genedetect.evaluation import evaluate, summary, write_report
 from genedetect.parallel import FrozenCache, world
+from genedetect.validation import validate_full, validation_rows
 
 
 def run(cfg, device, out, resume=False, until=None, prefetch=False):
@@ -41,6 +42,14 @@ def run(cfg, device, out, resume=False, until=None, prefetch=False):
     last = out / "last.pt"
     corpus = Corpus(cfg["data"])
     sampler = make_sampler(corpus, cfg)
+    full = cfg.get("sampler") == "coverage"
+    if full:
+        nval = len(validation_rows(corpus, cfg))
+        if rank == 0:
+            print(
+                f"Full validation records={nval} each epoch, tiles={sampler.tiles} events={sampler.events}",
+                flush=True,
+            )
     if resume:
         model, ckpt = read_checkpoint(last, device, corpus=corpus)
         if ckpt["cfg"] != cfg:
@@ -79,32 +88,64 @@ def run(cfg, device, out, resume=False, until=None, prefetch=False):
             for param in model.parameters():
                 if param.requires_grad:
                     dist.broadcast(param, src=0)
-    cache = FrozenCache(model, sampler, cfg, device, stop) if prefetch else None
+    cache = None
     log_file = (out / "steps.jsonl").open("a", buffering=1) if rank == 0 else nullcontext()
     started = time.monotonic()
     with log_file as log:
         for step in range(start + 1, stop + 1):
+            if prefetch and cache is None:
+                end = (
+                    min(stop, ((step - 1) // cfg["validate_every"] + 1) * cfg["validate_every"])
+                    if full
+                    else stop
+                )
+                cache = FrozenCache(model, sampler, cfg, device, end)
             features = cache.get(step) if cache else None
             stats = update(model, opt, corpus, sampler, cfg, device, step, features)
+            validate_now = step % cfg["validate_every"] == 0 or step == cfg["steps"]
+            if full and validate_now:
+                # Release the training prefix cache on every rank before validation.
+                features = cache = None
+                if torch.device(device).type == "cuda":
+                    torch.cuda.empty_cache()
+                t0 = time.monotonic()
+                result = validate_full(model, corpus, cfg, device)
+                stats["val_seconds"] = time.monotonic() - t0
             if rank:
                 continue
-            validate_now = step % cfg["validate_every"] == 0 or step == cfg["steps"]
             if validate_now:
-                result = evaluate(model, corpus, cfg, device, "val", ["monitor"])
-                stats["monitor"] = summary(result, cfg["tasks"])
-                score = stats["monitor"]["macro"]
-                write_report(out / f"monitor-{step}.json", result)
+                if full:
+                    epoch = step // cfg["validate_every"]
+                    result.update(step=step, epoch=epoch, corpus=corpus.digest)
+                    stats["validation"] = result["summary"]
+                    score = stats["validation"]["score"]
+                    stats["epoch"] = epoch
+                    save(
+                        out / f"epoch-{epoch:02d}.pt",
+                        model,
+                        cfg,
+                        corpus.digest,
+                        base_hash,
+                        step,
+                        best=max(score, best) if best is not None else score,
+                    )
+                    write_report(out / f"val-{epoch:02d}.json", result)
+                else:
+                    result = evaluate(model, corpus, cfg, device, "val", ["monitor"])
+                    stats["monitor"] = summary(result, cfg["tasks"])
+                    score = stats["monitor"]["macro"]
+                    write_report(out / f"monitor-{step}.json", result)
                 if score is not None and (best is None or score > best):
                     best = score
                     save(out / "best.pt", model, cfg, corpus.digest, base_hash, step, best=best)
-            if validate_now or step == stop or step % 50 == 0:
+            if validate_now or step == stop or step % (250 if full else 50) == 0:
                 save(last, model, cfg, corpus.digest, base_hash, step, opt, best)
             stats["seconds_per_update"] = (time.monotonic() - started) / (step - start)
             if torch.device(device).type == "cuda":
                 stats["peak_mib"] = torch.cuda.max_memory_allocated() >> 20
             text = json.dumps(stats, allow_nan=False)
             print(text, file=log)
-            if validate_now or step == stop or step == 1 or step % 10 == 0:
+            if validate_now or step == stop or step == 1 or step % (100 if full else 10) == 0:
                 print(text, flush=True)
 
     if size > 1:
@@ -125,6 +166,8 @@ def main():
     parser.add_argument("--prefetch", action="store_true", help="Batch the frozen prefix on CUDA")
     a = parser.parse_args()
     cfg = settings(a.config)
+    if a.tiny and cfg.get("sampler") == "coverage":
+        parser.error("Use a fixture data set and matching epoch size for coverage smoke tests")
     if a.tiny:
         cfg.update(
             base="tiny",
@@ -145,6 +188,8 @@ def main():
     cuda = torch.device(a.device).type == "cuda"
     if a.prefetch and not cuda:
         parser.error("--prefetch requires CUDA")
+    if "EXPECTED_WORKERS" in os.environ and os.getenv("WORLD_SIZE") != os.environ["EXPECTED_WORKERS"]:
+        raise RuntimeError("Incomplete rendezvous")
     if int(os.getenv("WORLD_SIZE", "1")) > 1:
         if cuda:
             torch.cuda.set_device(int(os.environ["LOCAL_RANK"]))
