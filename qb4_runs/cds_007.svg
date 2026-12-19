@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="494" viewBox="0 0 1024 494" role="img">
+  <title>随机片段上监督组相对 GENERanno 的 CDS F1 差值</title>
+  <desc>每档 895 个窗口。六档的碱基覆盖 F1 都提高，严格区间 F1 都下降。合计分别改变 +0.83 和 −11.59 个百分点。</desc>
+  <rect x="0" y="0" width="1024" height="494" rx="12" fill="#fcfdfd" />
+  <text x="32" y="39" fill="#112e42" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="24" text-anchor="start">CDS 随机片段  /  六档长度的覆盖 F1 均有提升，区间 F1 均下降</text>
+  <text x="32" y="71" fill="#496277" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="16" text-anchor="start">监督组 run006 减去 GENERanno 原核预设，单位为百分点。圆点为配对差值，横线为 95% 置信区间。</text>
+  <line x1="32" y1="91" x2="992" y2="91" stroke="#d4e1e6" stroke-width="1" stroke-linecap="round" />
+  <rect x="24" y="395" width="976" height="42" rx="6" fill="#eaf1f5" />
+  <text x="106" y="125" fill="#112e42" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="16" text-anchor="end">长度 (bp)</text>
+  <text x="106" y="175" fill="#112e42" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="17" text-anchor="end">256</text>
+  <text x="106" y="214" fill="#112e42" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="17" text-anchor="end">512</text>
+  <text x="106" y="253" fill="#112e42" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="17" text-anchor="end">1,024</text>
+  <text x="106" y="292" fill="#112e42" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="17" text-anchor="end">2,048</text>
+  <text x="106" y="331" fill="#112e42" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="17" text-anchor="end">4,096</text>
+  <text x="106" y="370" fill="#112e42" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="17" text-anchor="end">8,192</text>
+  <text x="106" y="422" fill="#112e42" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="17" text-anchor="end">合计</text>
+  <text x="307" y="122" fill="#007565" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="18" text-anchor="middle">碱基覆盖 F1</text>
+  <line x1="157.0" y1="149" x2="157.0" y2="431" stroke="#8ba1af" stroke-width="1.4" stroke-linecap="round" />
+  <text x="157.0" y="143" fill="#496277" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="13" text-anchor="middle">0</text>
+  <line x1="217.0" y1="149" x2="217.0" y2="431" stroke="#d4e1e6" stroke-width="1" stroke-linecap="round" />
+  <text x="217.0" y="143" fill="#496277" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="13" text-anchor="middle">+1</text>
+  <line x1="277.0" y1="149" x2="277.0" y2="431" stroke="#d4e1e6" stroke-width="1" stroke-linecap="round" />
+  <text x="277.0" y="143" fill="#496277" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="13" text-anchor="middle">+2</text>
+  <line x1="337.0" y1="149" x2="337.0" y2="431" stroke="#d4e1e6" stroke-width="1" stroke-linecap="round" />
+  <text x="337.0" y="143" fill="#496277" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="13" text-anchor="middle">+3</text>
+  <line x1="397.0" y1="149" x2="397.0" y2="431" stroke="#d4e1e6" stroke-width="1" stroke-linecap="round" />
+  <text x="397.0" y="143" fill="#496277" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="13" text-anchor="middle">+4</text>
+  <line x1="457.0" y1="149" x2="457.0" y2="431" stroke="#d4e1e6" stroke-width="1" stroke-linecap="round" />
+  <text x="457.0" y="143" fill="#496277" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="13" text-anchor="middle">+5</text>
+  <line x1="280.36" y1="169" x2="436.95" y2="169" stroke="#007565" stroke-width="3.0" stroke-linecap="round" />
+  <line x1="280.36" y1="165" x2="280.36" y2="173" stroke="#007565" stroke-width="1.7" stroke-linecap="round" />
+  <line x1="436.95" y1="165" x2="436.95" y2="173" stroke="#007565" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="357.62" cy="169" r="6" fill="#007565" stroke="white" stroke-width="1.3" />
+  <text x="540" y="175" fill="#007565" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="17" text-anchor="end">+3.34</text>
+  <line x1="224.16" y1="208" x2="319.9" y2="208" stroke="#007565" stroke-width="3.0" stroke-linecap="round" />
+  <line x1="224.16" y1="204" x2="224.16" y2="212" stroke="#007565" stroke-width="1.7" stroke-linecap="round" />
+  <line x1="319.9" y1="204" x2="319.9" y2="212" stroke="#007565" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="271.79" cy="208" r="6" fill="#007565" stroke="white" stroke-width="1.3" />
+  <text x="540" y="214" fill="#007565" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="17" text-anchor="end">+1.91</text>
+  <line x1="179.38" y1="247" x2="237.03" y2="247" stroke="#007565" stroke-width="3.0" stroke-linecap="round" />
+  <line x1="179.38" y1="243" x2="179.38" y2="251" stroke="#007565" stroke-width="1.7" stroke-linecap="round" />
+  <line x1="237.03" y1="243" x2="237.03" y2="251" stroke="#007565" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="209.71" cy="247" r="6" fill="#007565" stroke="white" stroke-width="1.3" />
+  <text x="540" y="253" fill="#007565" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="17" text-anchor="end">+0.88</text>
+  <line x1="194.5" y1="286" x2="237.63" y2="286" stroke="#007565" stroke-width="3.0" stroke-linecap="round" />
+  <line x1="194.5" y1="282" x2="194.5" y2="290" stroke="#007565" stroke-width="1.7" stroke-linecap="round" />
+  <line x1="237.63" y1="282" x2="237.63" y2="290" stroke="#007565" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="216.11" cy="286" r="6" fill="#007565" stroke="white" stroke-width="1.3" />
+  <text x="540" y="292" fill="#007565" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="17" text-anchor="end">+0.99</text>
+  <line x1="163.57" y1="325" x2="210.72" y2="325" stroke="#007565" stroke-width="3.0" stroke-linecap="round" />
+  <line x1="163.57" y1="321" x2="163.57" y2="329" stroke="#007565" stroke-width="1.7" stroke-linecap="round" />
+  <line x1="210.72" y1="321" x2="210.72" y2="329" stroke="#007565" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="189.11" cy="325" r="6" fill="#007565" stroke="white" stroke-width="1.3" />
+  <text x="540" y="331" fill="#007565" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="17" text-anchor="end">+0.54</text>
+  <line x1="189.28" y1="364" x2="222.22" y2="364" stroke="#007565" stroke-width="3.0" stroke-linecap="round" />
+  <line x1="189.28" y1="360" x2="189.28" y2="368" stroke="#007565" stroke-width="1.7" stroke-linecap="round" />
+  <line x1="222.22" y1="360" x2="222.22" y2="368" stroke="#007565" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="204.95" cy="364" r="6" fill="#007565" stroke="white" stroke-width="1.3" />
+  <text x="540" y="370" fill="#007565" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="17" text-anchor="end">+0.80</text>
+  <line x1="193.76" y1="416" x2="220.1" y2="416" stroke="#007565" stroke-width="3.0" stroke-linecap="round" />
+  <line x1="193.76" y1="412" x2="193.76" y2="420" stroke="#007565" stroke-width="1.7" stroke-linecap="round" />
+  <line x1="220.1" y1="412" x2="220.1" y2="420" stroke="#007565" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="206.89" cy="416" r="6" fill="#007565" stroke="white" stroke-width="1.3" />
+  <text x="540" y="422" fill="#007565" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="17" text-anchor="end">+0.83</text>
+  <text x="752" y="122" fill="#ae4524" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="18" text-anchor="middle">区间精确匹配 F1</text>
+  <line x1="602.0" y1="149" x2="602.0" y2="431" stroke="#d4e1e6" stroke-width="1" stroke-linecap="round" />
+  <text x="602.0" y="143" fill="#496277" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="13" text-anchor="middle">−16</text>
+  <line x1="677.0" y1="149" x2="677.0" y2="431" stroke="#d4e1e6" stroke-width="1" stroke-linecap="round" />
+  <text x="677.0" y="143" fill="#496277" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="13" text-anchor="middle">−12</text>
+  <line x1="752.0" y1="149" x2="752.0" y2="431" stroke="#d4e1e6" stroke-width="1" stroke-linecap="round" />
+  <text x="752.0" y="143" fill="#496277" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="13" text-anchor="middle">−8</text>
+  <line x1="827.0" y1="149" x2="827.0" y2="431" stroke="#d4e1e6" stroke-width="1" stroke-linecap="round" />
+  <text x="827.0" y="143" fill="#496277" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="13" text-anchor="middle">−4</text>
+  <line x1="902.0" y1="149" x2="902.0" y2="431" stroke="#8ba1af" stroke-width="1.4" stroke-linecap="round" />
+  <text x="902.0" y="143" fill="#496277" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="13" text-anchor="middle">0</text>
+  <line x1="749.37" y1="169" x2="839.96" y2="169" stroke="#ae4524" stroke-width="3.0" stroke-linecap="round" />
+  <line x1="749.37" y1="165" x2="749.37" y2="173" stroke="#ae4524" stroke-width="1.7" stroke-linecap="round" />
+  <line x1="839.96" y1="165" x2="839.96" y2="173" stroke="#ae4524" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="794.46" cy="169" r="6" fill="#ae4524" stroke="white" stroke-width="1.3" />
+  <text x="985" y="175" fill="#ae4524" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="17" text-anchor="end">−5.74</text>
+  <line x1="689.47" y1="208" x2="792.4" y2="208" stroke="#ae4524" stroke-width="3.0" stroke-linecap="round" />
+  <line x1="689.47" y1="204" x2="689.47" y2="212" stroke="#ae4524" stroke-width="1.7" stroke-linecap="round" />
+  <line x1="792.4" y1="204" x2="792.4" y2="212" stroke="#ae4524" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="739.01" cy="208" r="6" fill="#ae4524" stroke="white" stroke-width="1.3" />
+  <text x="985" y="214" fill="#ae4524" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="17" text-anchor="end">−8.69</text>
+  <line x1="673.61" y1="247" x2="762.12" y2="247" stroke="#ae4524" stroke-width="3.0" stroke-linecap="round" />
+  <line x1="673.61" y1="243" x2="673.61" y2="251" stroke="#ae4524" stroke-width="1.7" stroke-linecap="round" />
+  <line x1="762.12" y1="243" x2="762.12" y2="251" stroke="#ae4524" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="719.71" cy="247" r="6" fill="#ae4524" stroke="white" stroke-width="1.3" />
+  <text x="985" y="253" fill="#ae4524" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="17" text-anchor="end">−9.72</text>
+  <line x1="662.8" y1="286" x2="732.85" y2="286" stroke="#ae4524" stroke-width="3.0" stroke-linecap="round" />
+  <line x1="662.8" y1="282" x2="662.8" y2="290" stroke="#ae4524" stroke-width="1.7" stroke-linecap="round" />
+  <line x1="732.85" y1="282" x2="732.85" y2="290" stroke="#ae4524" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="700.14" cy="286" r="6" fill="#ae4524" stroke="white" stroke-width="1.3" />
+  <text x="985" y="292" fill="#ae4524" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="17" text-anchor="end">−10.77</text>
+  <line x1="642.08" y1="325" x2="713.4" y2="325" stroke="#ae4524" stroke-width="3.0" stroke-linecap="round" />
+  <line x1="642.08" y1="321" x2="642.08" y2="329" stroke="#ae4524" stroke-width="1.7" stroke-linecap="round" />
+  <line x1="713.4" y1="321" x2="713.4" y2="329" stroke="#ae4524" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="679.91" cy="325" r="6" fill="#ae4524" stroke="white" stroke-width="1.3" />
+  <text x="985" y="331" fill="#ae4524" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="17" text-anchor="end">−11.84</text>
+  <line x1="624.68" y1="364" x2="689.95" y2="364" stroke="#ae4524" stroke-width="3.0" stroke-linecap="round" />
+  <line x1="624.68" y1="360" x2="624.68" y2="368" stroke="#ae4524" stroke-width="1.7" stroke-linecap="round" />
+  <line x1="689.95" y1="360" x2="689.95" y2="368" stroke="#ae4524" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="660.71" cy="364" r="6" fill="#ae4524" stroke="white" stroke-width="1.3" />
+  <text x="985" y="370" fill="#ae4524" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="17" text-anchor="end">−12.87</text>
+  <line x1="659.08" y1="416" x2="706.57" y2="416" stroke="#ae4524" stroke-width="3.0" stroke-linecap="round" />
+  <line x1="659.08" y1="412" x2="659.08" y2="420" stroke="#ae4524" stroke-width="1.7" stroke-linecap="round" />
+  <line x1="706.57" y1="412" x2="706.57" y2="420" stroke="#ae4524" stroke-width="1.7" stroke-linecap="round" />
+  <circle cx="684.65" cy="416" r="6" fill="#ae4524" stroke="white" stroke-width="1.3" />
+  <text x="985" y="422" fill="#ae4524" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="700" font-size="17" text-anchor="end">−11.59</text>
+  <line x1="566" y1="106" x2="566" y2="387" stroke="#d4e1e6" stroke-width="1" stroke-linecap="round" />
+  <text x="32" y="471" fill="#496277" font-family="Arial, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-weight="400" font-size="15" text-anchor="start">每档 895 个窗口，同一批母记录按 374 个分组配对重采样 4,000 次。合计先汇总各档计数，再计算 F1。</text>
+</svg>

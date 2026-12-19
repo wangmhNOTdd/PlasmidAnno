@@ -1,6 +1,6 @@
 # GeneDetect v1
 
-面向完整质粒和不同长度 contig 的多任务结构注释原型。五个独立的覆盖通道共享一个 GENERanno 编码器。首轮两组训练已完成，新一轮采用[平衡采样与多卡训练](docs/v1/BALANCED.md)。
+面向完整质粒和不同长度 contig 的多任务结构注释原型。五个独立的覆盖通道共享一个 GENERanno 编码器。已完成[平衡采样与多卡训练](docs/v1/BALANCED.md)和[两组 10 个采样 epoch 的验证](qb4_runs/results_005_006.md)。
 
 | 任务 | 输出 |
 |---|---|
@@ -12,6 +12,7 @@
 
 ## 入口
 
+- [独立留出集与实验起点对比](qb4_runs/results_007.md) 包含 GENERanno、Prodigal、tRNA 和 CRISPR 阵列工具的对照结果与分组置信区间。
 - [数据卡与局限](docs/v1/DATA.md) 说明标签质量、划分、防泄漏和评测集。
 - [完整质粒实验起点基准](docs/v1/GOLD.md) 含 11 条完整质粒和 101 个实验支持的翻译起点。
 - [环境、训练、断点续训与注释](docs/v1/RUNBOOK.md) 提供完整命令。

@@ -1,0 +1,568 @@
+{
+  "overall": {
+    "GENERanno-preset": {
+      "hits": 79,
+      "verified": 101,
+      "recall": 0.7821782178217822,
+      "predicted_starts": 1233
+    },
+    "GENERanno-shared": {
+      "hits": 76,
+      "verified": 101,
+      "recall": 0.7524752475247525,
+      "predicted_starts": 1197
+    },
+    "run005": {
+      "hits": 74,
+      "verified": 101,
+      "recall": 0.7326732673267327,
+      "predicted_starts": 2132
+    },
+    "run006": {
+      "hits": 75,
+      "verified": 101,
+      "recall": 0.7425742574257426,
+      "predicted_starts": 2104
+    },
+    "Prodigal": {
+      "hits": 97,
+      "verified": 101,
+      "recall": 0.9603960396039604,
+      "predicted_starts": 1510
+    }
+  },
+  "pairs": [
+    {
+      "a": "GENERanno-preset",
+      "b": "GENERanno-shared",
+      "both": 76,
+      "only_a": 3,
+      "only_b": 0,
+      "neither": 22
+    },
+    {
+      "a": "GENERanno-preset",
+      "b": "run005",
+      "both": 74,
+      "only_a": 5,
+      "only_b": 0,
+      "neither": 22
+    },
+    {
+      "a": "GENERanno-preset",
+      "b": "run006",
+      "both": 74,
+      "only_a": 5,
+      "only_b": 1,
+      "neither": 21
+    },
+    {
+      "a": "GENERanno-preset",
+      "b": "Prodigal",
+      "both": 76,
+      "only_a": 3,
+      "only_b": 21,
+      "neither": 1
+    },
+    {
+      "a": "GENERanno-shared",
+      "b": "run005",
+      "both": 74,
+      "only_a": 2,
+      "only_b": 0,
+      "neither": 25
+    },
+    {
+      "a": "GENERanno-shared",
+      "b": "run006",
+      "both": 74,
+      "only_a": 2,
+      "only_b": 1,
+      "neither": 24
+    },
+    {
+      "a": "GENERanno-shared",
+      "b": "Prodigal",
+      "both": 73,
+      "only_a": 3,
+      "only_b": 24,
+      "neither": 1
+    },
+    {
+      "a": "run005",
+      "b": "run006",
+      "both": 74,
+      "only_a": 0,
+      "only_b": 1,
+      "neither": 26
+    },
+    {
+      "a": "run005",
+      "b": "Prodigal",
+      "both": 72,
+      "only_a": 2,
+      "only_b": 25,
+      "neither": 2
+    },
+    {
+      "a": "run006",
+      "b": "Prodigal",
+      "both": 73,
+      "only_a": 2,
+      "only_b": 24,
+      "neither": 2
+    }
+  ],
+  "by_plasmid": {
+    "NC_005229.1": {
+      "GENERanno-preset": {
+        "hits": 16,
+        "verified": 18,
+        "recall": 0.8888888888888888,
+        "predicted_starts": 120
+      },
+      "GENERanno-shared": {
+        "hits": 15,
+        "verified": 18,
+        "recall": 0.8333333333333334,
+        "predicted_starts": 123
+      },
+      "run005": {
+        "hits": 15,
+        "verified": 18,
+        "recall": 0.8333333333333334,
+        "predicted_starts": 136
+      },
+      "run006": {
+        "hits": 15,
+        "verified": 18,
+        "recall": 0.8333333333333334,
+        "predicted_starts": 135
+      },
+      "Prodigal": {
+        "hits": 17,
+        "verified": 18,
+        "recall": 0.9444444444444444,
+        "predicted_starts": 127
+      }
+    },
+    "NC_005230.1": {
+      "GENERanno-preset": {
+        "hits": 12,
+        "verified": 15,
+        "recall": 0.8,
+        "predicted_starts": 97
+      },
+      "GENERanno-shared": {
+        "hits": 12,
+        "verified": 15,
+        "recall": 0.8,
+        "predicted_starts": 91
+      },
+      "run005": {
+        "hits": 11,
+        "verified": 15,
+        "recall": 0.7333333333333333,
+        "predicted_starts": 126
+      },
+      "run006": {
+        "hits": 11,
+        "verified": 15,
+        "recall": 0.7333333333333333,
+        "predicted_starts": 126
+      },
+      "Prodigal": {
+        "hits": 15,
+        "verified": 15,
+        "recall": 1.0,
+        "predicted_starts": 112
+      }
+    },
+    "NC_005231.1": {
+      "GENERanno-preset": {
+        "hits": 4,
+        "verified": 5,
+        "recall": 0.8,
+        "predicted_starts": 42
+      },
+      "GENERanno-shared": {
+        "hits": 4,
+        "verified": 5,
+        "recall": 0.8,
+        "predicted_starts": 40
+      },
+      "run005": {
+        "hits": 4,
+        "verified": 5,
+        "recall": 0.8,
+        "predicted_starts": 43
+      },
+      "run006": {
+        "hits": 4,
+        "verified": 5,
+        "recall": 0.8,
+        "predicted_starts": 43
+      },
+      "Prodigal": {
+        "hits": 5,
+        "verified": 5,
+        "recall": 1.0,
+        "predicted_starts": 52
+      }
+    },
+    "NC_005232.1": {
+      "GENERanno-preset": {
+        "hits": 6,
+        "verified": 7,
+        "recall": 0.8571428571428571,
+        "predicted_starts": 84
+      },
+      "GENERanno-shared": {
+        "hits": 5,
+        "verified": 7,
+        "recall": 0.7142857142857143,
+        "predicted_starts": 80
+      },
+      "run005": {
+        "hits": 5,
+        "verified": 7,
+        "recall": 0.7142857142857143,
+        "predicted_starts": 88
+      },
+      "run006": {
+        "hits": 5,
+        "verified": 7,
+        "recall": 0.7142857142857143,
+        "predicted_starts": 88
+      },
+      "Prodigal": {
+        "hits": 7,
+        "verified": 7,
+        "recall": 1.0,
+        "predicted_starts": 115
+      }
+    },
+    "NC_008386.1": {
+      "GENERanno-preset": {
+        "hits": 4,
+        "verified": 4,
+        "recall": 1.0,
+        "predicted_starts": 72
+      },
+      "GENERanno-shared": {
+        "hits": 3,
+        "verified": 4,
+        "recall": 0.75,
+        "predicted_starts": 65
+      },
+      "run005": {
+        "hits": 3,
+        "verified": 4,
+        "recall": 0.75,
+        "predicted_starts": 96
+      },
+      "run006": {
+        "hits": 3,
+        "verified": 4,
+        "recall": 0.75,
+        "predicted_starts": 94
+      },
+      "Prodigal": {
+        "hits": 4,
+        "verified": 4,
+        "recall": 1.0,
+        "predicted_starts": 105
+      }
+    },
+    "NC_008387.1": {
+      "GENERanno-preset": {
+        "hits": 5,
+        "verified": 6,
+        "recall": 0.8333333333333334,
+        "predicted_starts": 46
+      },
+      "GENERanno-shared": {
+        "hits": 5,
+        "verified": 6,
+        "recall": 0.8333333333333334,
+        "predicted_starts": 43
+      },
+      "run005": {
+        "hits": 5,
+        "verified": 6,
+        "recall": 0.8333333333333334,
+        "predicted_starts": 57
+      },
+      "run006": {
+        "hits": 5,
+        "verified": 6,
+        "recall": 0.8333333333333334,
+        "predicted_starts": 59
+      },
+      "Prodigal": {
+        "hits": 5,
+        "verified": 6,
+        "recall": 0.8333333333333334,
+        "predicted_starts": 57
+      }
+    },
+    "NC_008388.1": {
+      "GENERanno-preset": {
+        "hits": 1,
+        "verified": 1,
+        "recall": 1.0,
+        "predicted_starts": 13
+      },
+      "GENERanno-shared": {
+        "hits": 1,
+        "verified": 1,
+        "recall": 1.0,
+        "predicted_starts": 12
+      },
+      "run005": {
+        "hits": 1,
+        "verified": 1,
+        "recall": 1.0,
+        "predicted_starts": 17
+      },
+      "run006": {
+        "hits": 1,
+        "verified": 1,
+        "recall": 1.0,
+        "predicted_starts": 16
+      },
+      "Prodigal": {
+        "hits": 1,
+        "verified": 1,
+        "recall": 1.0,
+        "predicted_starts": 18
+      }
+    },
+    "NC_008389.1": {
+      "GENERanno-preset": {
+        "hits": 1,
+        "verified": 2,
+        "recall": 0.5,
+        "predicted_starts": 8
+      },
+      "GENERanno-shared": {
+        "hits": 1,
+        "verified": 2,
+        "recall": 0.5,
+        "predicted_starts": 6
+      },
+      "run005": {
+        "hits": 0,
+        "verified": 2,
+        "recall": 0.0,
+        "predicted_starts": 5
+      },
+      "run006": {
+        "hits": 0,
+        "verified": 2,
+        "recall": 0.0,
+        "predicted_starts": 5
+      },
+      "Prodigal": {
+        "hits": 1,
+        "verified": 2,
+        "recall": 0.5,
+        "predicted_starts": 9
+      }
+    },
+    "NC_012527.1": {
+      "GENERanno-preset": {
+        "hits": 11,
+        "verified": 15,
+        "recall": 0.7333333333333333,
+        "predicted_starts": 230
+      },
+      "GENERanno-shared": {
+        "hits": 11,
+        "verified": 15,
+        "recall": 0.7333333333333333,
+        "predicted_starts": 231
+      },
+      "run005": {
+        "hits": 11,
+        "verified": 15,
+        "recall": 0.7333333333333333,
+        "predicted_starts": 418
+      },
+      "run006": {
+        "hits": 11,
+        "verified": 15,
+        "recall": 0.7333333333333333,
+        "predicted_starts": 412
+      },
+      "Prodigal": {
+        "hits": 14,
+        "verified": 15,
+        "recall": 0.9333333333333333,
+        "predicted_starts": 280
+      }
+    },
+    "NC_012528.1": {
+      "GENERanno-preset": {
+        "hits": 10,
+        "verified": 12,
+        "recall": 0.8333333333333334,
+        "predicted_starts": 314
+      },
+      "GENERanno-shared": {
+        "hits": 10,
+        "verified": 12,
+        "recall": 0.8333333333333334,
+        "predicted_starts": 310
+      },
+      "run005": {
+        "hits": 10,
+        "verified": 12,
+        "recall": 0.8333333333333334,
+        "predicted_starts": 664
+      },
+      "run006": {
+        "hits": 10,
+        "verified": 12,
+        "recall": 0.8333333333333334,
+        "predicted_starts": 645
+      },
+      "Prodigal": {
+        "hits": 12,
+        "verified": 12,
+        "recall": 1.0,
+        "predicted_starts": 373
+      }
+    },
+    "NC_012529.1": {
+      "GENERanno-preset": {
+        "hits": 9,
+        "verified": 16,
+        "recall": 0.5625,
+        "predicted_starts": 207
+      },
+      "GENERanno-shared": {
+        "hits": 9,
+        "verified": 16,
+        "recall": 0.5625,
+        "predicted_starts": 196
+      },
+      "run005": {
+        "hits": 9,
+        "verified": 16,
+        "recall": 0.5625,
+        "predicted_starts": 482
+      },
+      "run006": {
+        "hits": 10,
+        "verified": 16,
+        "recall": 0.625,
+        "predicted_starts": 481
+      },
+      "Prodigal": {
+        "hits": 16,
+        "verified": 16,
+        "recall": 1.0,
+        "predicted_starts": 262
+      }
+    }
+  },
+  "by_strain": {
+    "D. deserti VCD115": {
+      "GENERanno-preset": {
+        "hits": 30,
+        "verified": 43,
+        "recall": 0.6976744186046512,
+        "predicted_starts": 751
+      },
+      "GENERanno-shared": {
+        "hits": 30,
+        "verified": 43,
+        "recall": 0.6976744186046512,
+        "predicted_starts": 737
+      },
+      "run005": {
+        "hits": 30,
+        "verified": 43,
+        "recall": 0.6976744186046512,
+        "predicted_starts": 1564
+      },
+      "run006": {
+        "hits": 31,
+        "verified": 43,
+        "recall": 0.7209302325581395,
+        "predicted_starts": 1538
+      },
+      "Prodigal": {
+        "hits": 42,
+        "verified": 43,
+        "recall": 0.9767441860465116,
+        "predicted_starts": 915
+      }
+    },
+    "R. denitrificans OCh114": {
+      "GENERanno-preset": {
+        "hits": 11,
+        "verified": 13,
+        "recall": 0.8461538461538461,
+        "predicted_starts": 139
+      },
+      "GENERanno-shared": {
+        "hits": 10,
+        "verified": 13,
+        "recall": 0.7692307692307693,
+        "predicted_starts": 126
+      },
+      "run005": {
+        "hits": 9,
+        "verified": 13,
+        "recall": 0.6923076923076923,
+        "predicted_starts": 175
+      },
+      "run006": {
+        "hits": 9,
+        "verified": 13,
+        "recall": 0.6923076923076923,
+        "predicted_starts": 174
+      },
+      "Prodigal": {
+        "hits": 11,
+        "verified": 13,
+        "recall": 0.8461538461538461,
+        "predicted_starts": 189
+      }
+    },
+    "Synechocystis PCC 6803": {
+      "GENERanno-preset": {
+        "hits": 38,
+        "verified": 45,
+        "recall": 0.8444444444444444,
+        "predicted_starts": 343
+      },
+      "GENERanno-shared": {
+        "hits": 36,
+        "verified": 45,
+        "recall": 0.8,
+        "predicted_starts": 334
+      },
+      "run005": {
+        "hits": 35,
+        "verified": 45,
+        "recall": 0.7777777777777778,
+        "predicted_starts": 393
+      },
+      "run006": {
+        "hits": 35,
+        "verified": 45,
+        "recall": 0.7777777777777778,
+        "predicted_starts": 392
+      },
+      "Prodigal": {
+        "hits": 44,
+        "verified": 45,
+        "recall": 0.9777777777777777,
+        "predicted_starts": 406
+      }
+    }
+  }
+}
