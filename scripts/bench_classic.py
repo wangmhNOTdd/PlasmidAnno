@@ -1,5 +1,6 @@
 """Convert tool calls to the benchmark's coordinates, without imputing missing references."""
 
+import json
 import re
 from collections import defaultdict
 
@@ -14,15 +15,19 @@ TOOLS = {
 }
 
 
-def read_tools(root, rows, corpus, tool):
+def read_tools(root, rows, corpus, tool, *, indices=None):
     task = TOOLS[tool]
-    eligible = {
-        i
-        for i, r in enumerate(rows)
-        if r["panel"] != "gold"
-        and (task != "CDS" or r["panel"] != "full")
-        and corpus.parents[r["id"]]["counts"][TASKS.index(task)]
-    }
+    eligible = (
+        set(indices)
+        if indices is not None
+        else {
+            i
+            for i, r in enumerate(rows)
+            if r["panel"] != "gold"
+            and (task != "CDS" or r["panel"] != "full")
+            and corpus.parents[r["id"]]["counts"][TASKS.index(task)]
+        }
+    )
     result = defaultdict(list)
 
     def save(i, a, b, c):
@@ -91,19 +96,16 @@ def read_tools(root, rows, corpus, tool):
             a, b = int(left), int(right)
             save(int(key[1:]), min(a, b) - 1, max(a, b), 2 + int(a > b))
     elif tool == "PILER-CR":
-        # v1.06 prints Position (1-based), Length in Summary by Position.
-        text = (root / "piler.out").read_text()
-        body = text.split("SUMMARY BY POSITION")[1]
-        numbers = set()
-        for line in body.splitlines():
-            if not line.strip() or not line.strip()[0].isdigit():
-                continue
-            num, key, start, length, *_ = line.split()
-            numbers.add(int(num))
-            a = int(start) - 1
-            save(int(key[1:]), a, a + int(length), 4)
-        if numbers != set(map(int, re.findall(r"^Array (\d+)$", text, flags=re.M))):
-            raise ValueError("PILER-CR sections disagree")
+        if indices is None:
+            for i, a, b in piler_intervals((root / "piler.out").read_text()):
+                save(i, a, b, 4)
+        else:
+            reports = json.loads((root / "piler.json").read_text())
+            if reports.keys() != {f"w{i}" for i in eligible}:
+                raise ValueError("Incomplete single-input PILER-CR run")
+            for key, text in reports.items():
+                for i, a, b in piler_intervals(text, key):
+                    save(i, a, b, 4)
     elif tool == "MinCED":
         for line in (root / "minced.gff").read_text().splitlines():
             if line and not line.startswith("#"):
@@ -112,3 +114,27 @@ def read_tools(root, rows, corpus, tool):
                     raise ValueError("Unexpected MinCED feature")
                 save(int(key[1:]), int(a) - 1, int(b), 4)
     return {i: result[i] for i in sorted(eligible)}
+
+
+def piler_intervals(text, expected_key=None):
+    """PILER-CR 1.06 omits the summary when there are no arrays."""
+    count = re.search(r": (\d+) putative CRISPR arrays found\.", text)
+    parts = text.split("SUMMARY BY POSITION")
+    if len(parts) == 1 and count and int(count[1]) == 0:
+        return []
+    if len(parts) != 2:
+        raise ValueError("Missing PILER-CR summary")
+    calls = {}
+    for line in parts[1].splitlines():
+        if not line.strip() or not line.strip()[0].isdigit():
+            continue
+        num, key, start, length, *_ = line.split()
+        if (expected_key and key != expected_key) or int(num) in calls:
+            raise ValueError("Unexpected PILER-CR input or array")
+        a = int(start) - 1
+        calls[int(num)] = (int(key[1:]), a, a + int(length))
+    if calls.keys() != set(map(int, re.findall(r"^Array (\d+)$", text, flags=re.M))) or (
+        count and int(count[1]) != len(calls)
+    ):
+        raise ValueError("PILER-CR sections disagree")
+    return list(calls.values())

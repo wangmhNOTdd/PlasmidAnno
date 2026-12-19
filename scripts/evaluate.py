@@ -23,10 +23,31 @@ def main():
     p.add_argument("--base")
     p.add_argument("--device", default="cpu")
     p.add_argument("--split", choices=("val", "test"), default="val")
+    p.add_argument(
+        "--legacy-test", action="store_true", help="Explicitly reproduce v1 COMPASS diagnostics"
+    )
     p.add_argument("--panels", nargs="+", choices=("full", "random", "intact", "partial", "monitor"))
     p.add_argument("--limit", type=int)
     p.add_argument("--refine", type=int, help="Optional max outward CDS adjustment in bases")
     a = p.parse_args()
+    if a.legacy_test and a.split != "test":
+        p.error("--legacy-test requires --split test")
+    if a.split == "test" and not a.legacy_test:
+        if a.panels or a.limit is not None or a.refine is not None or a.config != "configs/v1.json":
+            p.error(
+                "The fixed test protocol has no subsets or tuning. Use --legacy-test for v1 diagnostics."
+            )
+        from scripts.benchmark import run
+
+        run(
+            a.out,
+            checkpoint=Path(a.checkpoint) if a.checkpoint else None,
+            baseline=a.baseline_cds,
+            device=a.device,
+            data=a.data,
+            base=a.base,
+        )
+        return
     corpus = Corpus(a.data)
     if a.baseline_cds:
         cfg = settings(a.config)

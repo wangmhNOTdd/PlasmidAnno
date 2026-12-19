@@ -1,5 +1,7 @@
 # GeneDetect v1 数据卡
 
+本页描述 v1 训练和验证标签以及原始测试清单。当前模型在[单独构建的 NCBI 测试标签](BENCHMARK.md)上比较，大集合只测片段。
+
 2026-12-18，COMPASS 快照。来源见 [PlasmidScope 下载页](https://plasmid.deepomics.org/download)、[四张表的 URL 和 SHA-256](../../configs/tables.json)、[核酸归档的固定版本](../../scripts/fetch_sequences.py)。数据属于公开工具产生的参考注释，当前用于多任务训练及内部一致性评估。
 
 ## 原始记录与筛选

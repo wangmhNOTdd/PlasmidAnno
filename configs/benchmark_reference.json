@@ -1,0 +1,59 @@
+{
+  "corpus": "0871a2db25f7486863576c3ea877c2acb40e4ba05763d175c04edc89c4d7d50f",
+  "labels_sha256": "114c86228bab7a1c721ee7c33b6093ff21423c75ec811ee8bb266f473c0df77d",
+  "starts": "a11a8cc1e59f603b3b9d2161e84d7f70dca60bbaf85fb44160f706745d3da29b",
+  "summary": {
+    "fragment_GenBank": {
+      "CDS_annotated": 173,
+      "CDS_hypothetical": 6729,
+      "CDS_kept": 10202,
+      "CDS_missing_product": 177,
+      "CDS_parents": 170,
+      "CDS_pseudo": 717,
+      "CDS_raw": 17825,
+      "array_annotated": 0,
+      "array_parents": 0,
+      "iupac_to_n": 31,
+      "parents": 203,
+      "tRNA_annotated": 10,
+      "tRNA_kept": 35,
+      "tRNA_parents": 10,
+      "tRNA_raw": 35
+    },
+    "fragment_RefSeq": {
+      "CDS_annotated": 692,
+      "CDS_hypothetical": 17571,
+      "CDS_kept": 55706,
+      "CDS_parents": 692,
+      "CDS_pseudo": 9826,
+      "CDS_raw": 83103,
+      "array_annotated": 20,
+      "array_kept": 35,
+      "array_parents": 20,
+      "array_raw": 35,
+      "iupac_to_n": 79,
+      "parents": 692,
+      "tRNA_annotated": 54,
+      "tRNA_kept": 153,
+      "tRNA_parents": 54,
+      "tRNA_raw": 153
+    },
+    "whole_RefSeq": {
+      "CDS_annotated": 11,
+      "CDS_hypothetical": 309,
+      "CDS_kept": 1092,
+      "CDS_parents": 11,
+      "CDS_pseudo": 37,
+      "CDS_raw": 1438,
+      "array_annotated": 1,
+      "array_kept": 3,
+      "array_parents": 1,
+      "array_raw": 3,
+      "iupac_to_n": 0,
+      "parents": 11,
+      "tRNA_annotated": 0,
+      "tRNA_parents": 0
+    }
+  },
+  "test": "e383b8ad097a423d79844aae8aa0b89ba0446dd5818e99baea1481468c5d0250"
+}

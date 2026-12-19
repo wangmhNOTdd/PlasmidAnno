@@ -1,0 +1,2 @@
+# Optional, for parsing versioned test annotations. Not a training dependency.
+biopython==1.86

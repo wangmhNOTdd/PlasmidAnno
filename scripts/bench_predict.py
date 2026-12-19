@@ -104,7 +104,9 @@ def infer(inputs, models, cfg, device, batch_tokens=262144):
     for i, ((_, circular), n) in enumerate(zip(inputs, sizes, strict=True)):
         for idx, common, native in layout(n, circular, cfg["long_bp"], cfg["overlap"]):
             buckets[len(idx)].append((i, idx, common, native))
-    sums = np.zeros((ends[-1], 14), dtype=np.float32)
+    channels = [2] + [5] * (len(models) - 1)
+    shared = sum(channels)
+    sums = np.zeros((ends[-1], shared + 2), dtype=np.float32)
     cnt = np.zeros((ends[-1], 2), dtype=np.int32)
     with autocast(device, cfg):
         for length, parts in sorted(buckets.items(), reverse=True):
@@ -114,26 +116,26 @@ def infer(inputs, models, cfg, device, batch_tokens=262144):
                 x = np.stack([ids[i][idx] for i, idx, _, _ in part])
                 h = models[0].frozen(torch.as_tensor(x, device=device))
                 logits = torch.cat(
-                    [m.from_frozen(h)[:, :, :c] for m, c in zip(models, (2, 5, 5), strict=True)], dim=2
+                    [m.from_frozen(h)[:, :, :c] for m, c in zip(models, channels, strict=True)], dim=2
                 )
                 scores = logits.float().sigmoid().cpu().numpy()
                 del h, logits
                 for p, (i, idx, common, native) in zip(scores, part, strict=True):
                     pos = idx + ends[i]
                     if common:
-                        sums[pos, :12] += p
+                        sums[pos, :shared] += p
                         cnt[pos, 0] += 1
                     if native:
-                        sums[pos, 12:] += p[:, :2]
+                        sums[pos, shared:] += p[:, :2]
                         cnt[pos, 1] += 1
     if not cnt.all() or not np.isfinite(sums).all():
         raise ValueError("Incomplete or nonfinite predictions")
-    sums[:, :12] /= cnt[:, 0:1]
-    sums[:, 12:] /= cnt[:, 1:2]
+    sums[:, :shared] /= cnt[:, 0:1]
+    sums[:, shared:] /= cnt[:, 1:2]
     if cfg["thresholds"] != [0.5] * 5 or cfg["refine"] != 0:
         raise ValueError("Packed format requires original thresholds and no refinement")
-    masks = np.packbits(sums[:, :12] > 0.5, axis=1)
-    return masks, sums[:, 12:].copy()
+    masks = np.packbits(sums[:, :shared] > 0.5, axis=1)
+    return masks, sums[:, shared:].copy()
 
 
 def main():

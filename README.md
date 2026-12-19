@@ -12,7 +12,9 @@
 
 ## 入口
 
-- [独立留出集与实验起点对比](qb4_runs/results_007.md) 包含 GENERanno、Prodigal、tRNA 和 CRISPR 阵列工具的对照结果与分组置信区间。
+- [当前测试协议](docs/v1/BENCHMARK.md) 在大集合上只测片段，在 11 条完整质粒上评全部实验起点，另列全长参考注释。例数与标签摘要见[冻结清单](configs/benchmark_reference.json)。
+- [run008 全量训练与验证](docs/v1/COVERAGE.md) 每遍覆盖全部合格训练序列并验证 18,810 条输入。
+- [历史 COMPASS 留出集与实验起点对比](qb4_runs/results_007.md) 包含 GENERanno、Prodigal、tRNA 和 CRISPR 阵列工具的对照结果与分组置信区间。
 - [数据卡与局限](docs/v1/DATA.md) 说明标签质量、划分、防泄漏和评测集。
 - [完整质粒实验起点基准](docs/v1/GOLD.md) 含 11 条完整质粒和 101 个实验支持的翻译起点。
 - [环境、训练、断点续训与注释](docs/v1/RUNBOOK.md) 提供完整命令。
@@ -21,7 +23,7 @@
 
 ## 工作区状态
 
-已准备 COMPASS 来源 12,070 条母记录，按分组合并后划分为 train 9,845 条、val 1,054 条、test 1,171 条。数据和权重位于 `data/v1` 及 `artifacts/generanno`。测试集的 30 个阵列来自 12 个分组。各任务的参考均含自动注释，分数表示与银标的一致性。尚无覆盖全任务的独立人工金标。
+已准备 COMPASS 来源 12,070 条母记录，按分组合并后划分为 train 9,845 条、val 1,054 条、test 1,171 条。数据和权重位于 `data/v1` 及 `artifacts/generanno`。原 COMPASS 测试集的 30 个阵列来自 12 个分组。现用 NCBI 注释重新标记测试片段，在 RefSeq 和其他 GenBank 记录上分别报告。数据库参考均含自动注释。尚无覆盖全任务的独立人工金标。
 
 基座固定在 [原核 0.5B CDS 检查点](https://huggingface.co/GenerTeam/GENERanno-prokaryote-0.5b-cds-annotator/tree/f82bd1f782959cd9a30300a644fb0b57c2e32821)。末两层、末端归一化和新输出层共 35,238,405 个可训练参数。真实 CPU 8,192 bp 前向、三任务临时更新和检查点回读已通过。[原始 CDS 读出对照](docs/v1/cds_monitor.json)在 48 个验证监测窗口上的逐碱基 F1 为 0.7881。该面板刻意富集了目标及截断片段，分数不能外推为测试集表现。
 

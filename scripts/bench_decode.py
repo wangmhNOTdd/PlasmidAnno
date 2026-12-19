@@ -130,6 +130,18 @@ def gold_report(rows, root):
     ):
         raise ValueError("Need complete Prodigal attributes including Edge")
     pred["Prodigal"] = read_predictions(gff, "prodigal", lengths)
+    return site_report(pred, lengths)
+
+
+def site_report(pred, lengths):
+    """Positive-only translation starts. All methods must see every whole input."""
+    seen = set(lengths)
+    if len(seen) != 11 or any(
+        not (k in seen and strand in ("+", "-") and 0 <= pos < lengths[k])
+        for sites in pred.values()
+        for k, strand, pos in sites
+    ):
+        raise ValueError("Invalid gold predictions")
     with (GOLD / "starts.tsv").open() as f:
         labels = list(csv.DictReader(f, delimiter="\t"))
     ref = {(r["id"], r["strand"], int(r["tis0"])) for r in labels}

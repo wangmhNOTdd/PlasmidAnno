@@ -52,13 +52,13 @@ python -m scripts.train --device cuda --out runs/v1-mixed --alpha 0
 python -m scripts.evaluate --baseline-cds --device cuda --out runs/cds-monitor.json
 python -m scripts.evaluate --checkpoint runs/v1-consistency/best.pt --device cuda \
   --split val --panels full random intact partial --out runs/v1-consistency/val.json
-python -m scripts.evaluate --checkpoint runs/v1-consistency/best.pt --device cuda \
-  --split test --panels full random intact partial --out runs/v1-consistency/test.json
+python -m scripts.evaluate --checkpoint qb4_runs/artifacts_run008/best.pt --device cuda \
+  --split test --out runs/benchmark-v2/run008-best.json
 python -m scripts.annotate --checkpoint runs/v1-consistency/best.pt --device cuda \
   --fasta input.fa --out calls.tsv --gff3 calls.gff3
 ```
 
-训练及选参只用 train 和 val。测试集命令在模型、解码和阈值确定后执行。独立对照可换成 `runs/v1-mixed/best.pt`。原始 CDS 对照只评 CDS，在同一套分窗与后处理中比较。可用 `--refine 128` 单独检验 CDS 概率下降边缘修整。默认关闭，开启时限制在相邻覆盖区间之间，属于有界实现，与上游完整后处理选项有差异。
+训练及选参只用 train 和 val。测试前按[新测试协议](BENCHMARK.md)准备 NCBI 参考与实验起点。只接受隔离过金标分组的检查点。模型、解码和阈值确定后再评测。开发验证仍可用 `--refine 128` 检查 CDS 边界修整，正式测试沿用检查点的解码设置。
 
 请分别读 `by_panel` 下的场景、长度及任务结果。总计混合了不同抽样策略，不能据此估计自然分布。原始覆盖分数位于 `base`，清理后覆盖在 `decoded_base`，原始区间一对一精确匹配在 `exact`。边缘接触与真实裁切分开，后者看 `clipped_recall`。无可用分母时输出 null。完整母记录和多条切片不能作为独立重复。
 
