@@ -13,6 +13,7 @@
 ## 入口
 
 - [当前测试协议](docs/v1/BENCHMARK.md) 在大集合上只测片段，在 11 条完整质粒上评全部实验起点，另列全长参考注释。例数与标签摘要见[冻结清单](configs/benchmark_reference.json)。
+- [run009 第 3 遍模型测试报告](qb4_runs/results_009.md) 比较随机片段和完整质粒上的实验起点，包含分长度结果和分组置信区间。
 - [run008 全量训练与验证](docs/v1/COVERAGE.md) 每遍覆盖全部合格训练序列并验证 18,810 条输入。
 - [历史 COMPASS 留出集与实验起点对比](qb4_runs/results_007.md) 包含 GENERanno、Prodigal、tRNA 和 CRISPR 阵列工具的对照结果与分组置信区间。
 - [数据卡与局限](docs/v1/DATA.md) 说明标签质量、划分、防泄漏和评测集。
