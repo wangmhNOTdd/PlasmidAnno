@@ -42,14 +42,14 @@ def cached(root, rows):
                 yield i, name, calls
 
 
-def batches(rows):
-    for batch in plan(rows, 1, 0):
+def batches(rows, pools=1, rank=0):
+    for batch in plan(rows, pools, rank):
         if rows[batch[0]]["panel"] in PANELS:
             yield batch
 
 
-def neural(corpus, rows, gold, model, cfg, device, name):
-    for batch in batches(rows):
+def neural(corpus, rows, gold, model, cfg, device, name, *, pools=1, rank=0):
+    for batch in batches(rows, pools, rank):
         inputs = [sequence(corpus, rows[i], gold) for i in batch]
         if name is None:
             packed, conf = infer(inputs, [model], cfg, device)
@@ -218,6 +218,7 @@ def run(
     cached_root=None,
     tool_root=None,
     checkpoint=None,
+    shards=None,
     baseline=False,
     device="cpu",
     data="data/v1",
@@ -255,14 +256,27 @@ def run(
     if checkpoint:
         if name in (*TOOLS, NATIVE, SHARED, *MODELS):
             raise ValueError("Reserved method name")
-        model, ck = read_checkpoint(checkpoint, device, corpus=corpus, base=base)
+        if shards:
+            import torch
+
+            from scripts.benchmark_shard import read_shards
+
+            ck = torch.load(checkpoint, map_location="meta", weights_only=True)
+            if ck["corpus"] != corpus.digest:
+                raise ValueError("Checkpoint and dataset differ")
+        else:
+            model, ck = read_checkpoint(checkpoint, device, corpus=corpus, base=base)
         cfg = ck["cfg"]
         if not set(settings(CONFIG)["exclude_groups"]) <= set(cfg.get("exclude_groups", [])):
             raise ValueError("Checkpoint lacks gold holdout groups")
         meta["checkpoint"] = dict(
             name=name, step=ck["step"], sha256=hashlib.sha256(checkpoint.read_bytes()).hexdigest()
         )
-        bench.add({name: TASKS}, neural(corpus, rows, gold, model.eval(), cfg, device, name))
+        if shards:
+            stream = read_shards(shards, rows, gold, meta["checkpoint"]["sha256"], name)
+        else:
+            stream = neural(corpus, rows, gold, model.eval(), cfg, device, name)
+        bench.add({name: TASKS}, stream)
     result = bench.result()
     models = {name} if checkpoint else set(MODELS[1:])
     result["paired"] = paired_differences(bench.groups, models)
@@ -280,10 +294,13 @@ def main():
         "--baseline", action="store_true", help="Run both GENERanno decoders from the base"
     )
     p.add_argument("--checkpoint", type=Path)
+    p.add_argument("--shards", type=Path, help="Use validated split inference from benchmark_shard")
     p.add_argument("--name", default="checkpoint")
     p.add_argument("--tools", type=Path, help="Outputs of bench_tools --ncbi")
     p.add_argument("--device", default="cpu")
     args = p.parse_args()
+    if args.shards and not args.checkpoint:
+        p.error("--shards requires --checkpoint")
     if not any([args.run007, args.baseline, args.checkpoint, args.tools]):
         p.error("Specify --checkpoint, --baseline, --run007 or --tools")
     run(
@@ -291,6 +308,7 @@ def main():
         cached_root=args.run007,
         tool_root=args.tools,
         checkpoint=args.checkpoint,
+        shards=args.shards,
         baseline=args.baseline,
         name=args.name,
         device=args.device,

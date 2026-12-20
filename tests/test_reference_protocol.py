@@ -204,3 +204,45 @@ def test_single_input_piler_reports(tmp_path):
     }
     with pytest.raises(ValueError, match="Incomplete"):
         read_tools(tmp_path, rows, None, "PILER-CR", indices={1})
+
+
+def test_checkpoint_shards_match_direct_and_reject_changed_inputs(tmp_path):
+    from genedetect.engine import init, settings
+    from scripts.benchmark import neural
+    from scripts.benchmark_shard import read_shards, write_shard
+
+    cfg = dict(
+        settings("configs/coverage.json"), base="tiny", unfreeze=1, long_bp=32, overlap=4, bf16=False
+    )
+    model = init(cfg, "cpu").eval()
+    seq = "ACGT" * 12
+    c = SimpleNamespace(
+        parents={"p": dict(offset=0, length=48, circular=True)},
+        bases=np.frombuffer(seq.encode(), dtype=np.uint8),
+    )
+    rows = [
+        dict(panel=p, id="g" if p == "gold" else "p", start=0, length=40 if p == "random" else 48)
+        for p in ("full", "random", "gold", "random", "random", "random")
+    ]
+    gold = {"g": seq}
+
+    def stream(rank, pools):
+        return neural(c, rows, gold, model, cfg, "cpu", "current", rank=rank, pools=pools)
+
+    direct = {
+        i: decode(calls, rows[i]["length"], rows[i]["panel"] == "gold") for i, _, calls in stream(0, 1)
+    }
+    for rank in range(3):
+        write_shard(tmp_path, rank, 3, rows, gold, "frozen", stream(rank, 3))
+    out = list(read_shards(tmp_path, rows, gold, "frozen", "current"))
+    assert sorted(i for i, _, _ in out) == [1, 2, 3, 4, 5]
+    for i, m, calls in out:
+        assert m == "current" and np.array_equal(
+            direct[i], decode(calls, rows[i]["length"], rows[i]["panel"] == "gold")
+        )
+    for d, seqs in [("frozen", {"g": seq[::-1]}), ("other", gold)]:
+        with pytest.raises(ValueError):
+            list(read_shards(tmp_path, rows, seqs, d, "current"))
+    (tmp_path / "rank-2.jsonl.gz").unlink()
+    with pytest.raises(ValueError):
+        list(read_shards(tmp_path, rows, gold, "frozen", "current"))
